@@ -171,11 +171,19 @@
     .kpi-num { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.15; }
     .kpi-lbl { font-size: 12.5px; color: var(--label2); margin-top: 3px; }
 
-    /* Ecosystem Flow Strip */
     .flow-box {
       margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--sep);
-      overflow-x: auto;
     }
+    .eco-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+    }
+    .eco-node {
+      background: var(--card2); border: 1px solid var(--sep); border-radius: 18px;
+      padding: 13px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0;
+    }
+    .eco-head { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 800; }
+    .eco-sub { font-size: 12px; color: var(--label2); line-height: 1.45; }
+    .eco-foot { font-size: 12px; font-weight: 700; margin-top: 2px; }
     .sec-kicker {
       font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px;
       color: var(--label2); margin-bottom: 10px;
@@ -314,13 +322,23 @@
 
     @media (max-width: 860px) {
       .hero-grid { grid-template-columns: 1fr; }
+      .eco-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cards { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
-    @media (max-width: 540px) {
-      .hero { padding: 20px; border-radius: 24px; }
+    @media (max-width: 640px) {
+      .hero { padding: 18px; border-radius: 22px; }
+      .hero-eyebrow { font-size: 11.5px; padding: 4px 10px; }
       .vs-strip { grid-template-columns: 1fr; }
-      .wrap { padding: 16px 12px 48px; }
+      .wrap { padding: 14px 12px 48px; }
+      /* Stack Comparison Table into crisp cards on mobile — ZERO horizontal scroll! */
+      table.cmp { min-width: 0; display: block; }
+      table.cmp thead { display: none; }
+      table.cmp tbody { display: flex; flex-direction: column; }
+      table.cmp tr { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-bottom: 1px solid var(--sep); }
+      table.cmp tr:last-child { border-bottom: 0; }
+      table.cmp td { display: block; padding: 0; border: 0; width: 100% !important; }
+      table.cmp td.feat-name { font-size: 14.5px; margin-bottom: 2px; }
     }
   </style>
 </head>
@@ -397,49 +415,43 @@
         </div>
       </div>
 
-      <!-- ARCHITECTURE DIAGRAM -->
+      <!-- ARCHITECTURE DIAGRAM (100% Responsive 4-Col Desktop -> 2-Col Mobile) -->
       <div class="flow-box" id="kien-truc">
         <div class="sec-kicker">Cách Zola hoạt động — 1 phiên đăng nhập duy nhất, đồng bộ toàn bộ thiết bị</div>
-        <svg viewBox="0 0 920 124" style="width:100%;min-width:660px;height:auto;display:block;" role="img" aria-label="Sơ đồ hệ sinh thái Zola">
-          <!-- Mac -->
-          <rect x="4" y="12" width="224" height="100" rx="18" fill="var(--card2)" stroke="var(--sep)" stroke-width="1.3"/>
-          <rect x="18" y="26" width="30" height="30" rx="8" fill="#E4022D"/>
-          <path d="M25 35 H41 L25 47 H41" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="58" y="39" font-size="13.5" font-weight="800" fill="var(--label)">Zola macOS Native</text>
-          <text x="58" y="55" font-size="12" fill="var(--label2)">Swift 6 • 120fps • SQLite</text>
-          <text x="18" y="81" font-size="12" fill="var(--label2)">Chống thu hồi • STT • CRM</text>
-          <text x="18" y="99" font-size="12" font-weight="700" fill="var(--green)">● Nhẹ hơn Zalo Electron 3×</text>
-
-          <line x1="228" y1="62" x2="274" y2="62" stroke="#0088FF" stroke-width="2.2" stroke-dasharray="5 3"/>
-          <polygon points="274,56 285,62 274,68" fill="#0088FF"/>
-
-          <!-- 4 AI -->
-          <rect x="288" y="12" width="206" height="100" rx="18" fill="var(--card2)" stroke="var(--sep)" stroke-width="1.3"/>
-          <text x="304" y="36" font-size="13.5" font-weight="800" fill="var(--label)">4 Hãng AI Trực tiếp</text>
-          <text x="304" y="57" font-size="12" font-weight="700" fill="#1A73E8">✦ Gemini Flash (0.91s)</text>
-          <text x="304" y="76" font-size="12" font-weight="700" fill="#D97757">✳ Claude CLI / API (2.36s)</text>
-          <text x="304" y="95" font-size="12" font-weight="700" fill="#10A37F">⬡ ChatGPT • Local Offline</text>
-
-          <line x1="494" y1="62" x2="540" y2="62" stroke="#0088FF" stroke-width="2.2" stroke-dasharray="5 3"/>
-          <polygon points="540,56 551,62 540,68" fill="#0088FF"/>
-
-          <!-- iPhone/iPad -->
-          <rect x="554" y="12" width="184" height="100" rx="18" fill="var(--card2)" stroke="var(--sep)" stroke-width="1.3"/>
-          <text x="570" y="36" font-size="13.5" font-weight="800" fill="var(--label)">iPhone &amp; iPad PWA</text>
-          <text x="570" y="57" font-size="12" fill="var(--label2)">Truy cập 4G/5G từ xa</text>
-          <text x="570" y="76" font-size="12" fill="var(--label2)">Khóa mã PIN 6 số an toàn</text>
-          <text x="570" y="95" font-size="12" font-weight="700" fill="var(--blue)">Không mất slot Zalo!</text>
-
-          <line x1="738" y1="62" x2="770" y2="62" stroke="#34C759" stroke-width="2.2" stroke-dasharray="5 3"/>
-          <polygon points="770,56 781,62 770,68" fill="#34C759"/>
-
-          <!-- Drive -->
-          <rect x="784" y="12" width="132" height="100" rx="18" fill="var(--card2)" stroke="var(--sep)" stroke-width="1.3"/>
-          <text x="798" y="36" font-size="13.5" font-weight="800" fill="var(--label)">Google Drive</text>
-          <text x="798" y="57" font-size="12" fill="var(--label2)">Sao lưu tự động</text>
-          <text x="798" y="76" font-size="12" fill="var(--label2)">Đúng 1 tệp ghi đè</text>
-          <text x="798" y="95" font-size="12" font-weight="700" fill="var(--green)">Up file nặng 1 chạm</text>
-        </svg>
+        <div class="eco-grid">
+          <div class="eco-node">
+            <div class="eco-head">
+              <span style="width:24px;height:24px;border-radius:7px;background:#E4022D;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;flex-shrink:0;">Z</span>
+              <span>Zola macOS Native</span>
+            </div>
+            <div class="eco-sub">Swift 6 • 120fps • SQLite<br/>Chống thu hồi • STT • CRM</div>
+            <div class="eco-foot" style="color:var(--green);">● Nhẹ hơn Electron 3×</div>
+          </div>
+          <div class="eco-node">
+            <div class="eco-head">
+              <span style="width:24px;height:24px;border-radius:7px;background:rgba(26,115,232,.14);color:#1A73E8;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;">✦</span>
+              <span>4 Hãng AI Trực tiếp</span>
+            </div>
+            <div class="eco-sub">Gemini (0.91s) • Claude (2.36s)<br/>ChatGPT • Local Gemma 4</div>
+            <div class="eco-foot" style="color:var(--blue);">● Chọn 1 chạy thẳng</div>
+          </div>
+          <div class="eco-node">
+            <div class="eco-head">
+              <span style="width:24px;height:24px;border-radius:7px;background:rgba(0,136,255,.14);color:var(--blue);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;">⌘</span>
+              <span>iPhone &amp; iPad PWA</span>
+            </div>
+            <div class="eco-sub">Truy cập 4G/5G từ xa<br/>Khóa mã PIN 6 số an toàn</div>
+            <div class="eco-foot" style="color:var(--blue);">● 0 mất slot Zalo!</div>
+          </div>
+          <div class="eco-node">
+            <div class="eco-head">
+              <span style="width:24px;height:24px;border-radius:7px;background:rgba(52,199,89,.15);color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;">☁</span>
+              <span>Google Drive</span>
+            </div>
+            <div class="eco-sub">Sao lưu tự động định kỳ<br/>Đúng 1 tệp ghi đè gọn nhẹ</div>
+            <div class="eco-foot" style="color:var(--green);">● Up file nặng 1 chạm</div>
+          </div>
+        </div>
       </div>
     </section>
 
