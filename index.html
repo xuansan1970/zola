@@ -268,6 +268,64 @@
     }
     .auto-cell b { font-size: 12.5px; }
 
+    /* Real Demo Screenshot Gallery (macOS + iPhone + iPad) */
+    .gallery-card {
+      background: var(--card); border: 1px solid var(--sep); border-radius: 28px;
+      padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px;
+    }
+    .g-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .g-tabs::-webkit-scrollbar { display: none; }
+    .gtab {
+      flex-shrink: 0; height: 32px; padding: 0 13px; border-radius: 999px;
+      border: 1px solid var(--sep); background: var(--card2); color: var(--label2);
+      font-size: 12.5px; font-weight: 700; transition: all .15s;
+    }
+    .gtab.active { background: var(--brand); border-color: transparent; color: #fff; }
+    .demo-grid-mac {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+    }
+    .demo-grid-ios {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+    }
+    .shot-card {
+      background: var(--card2); border: 1px solid var(--sep); border-radius: 20px;
+      padding: 10px; display: flex; flex-direction: column; gap: 8px; cursor: zoom-in;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .shot-card:hover { transform: translateY(-3px); border-color: var(--blue); }
+    .shot-frame {
+      border-radius: 13px; overflow: hidden; background: var(--bg); border: 1px solid var(--sep);
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .shot-frame img { width: 100%; height: auto; display: block; object-fit: cover; }
+    .shot-frame.phone-frame {
+      max-width: 240px; margin: 0 auto; border-radius: 24px; border: 4px solid rgba(15,23,42,.18);
+      box-shadow: 0 10px 26px -10px rgba(0,0,0,.25);
+    }
+    .dark .shot-frame.phone-frame { border-color: rgba(255,255,255,.18); }
+    .shot-cap { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 2px; }
+    .shot-cap b { font-size: 13px; line-height: 1.25; }
+    .shot-tag {
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: rgba(0,136,255,.12); color: var(--blue); flex-shrink: 0;
+    }
+    .shot-tag.red { background: rgba(228,2,45,.12); color: var(--brand); }
+    .shot-tag.green { background: rgba(52,199,89,.15); color: var(--green); }
+
+    /* Lightbox Overlay (ESC / Arrows) */
+    .lb {
+      position: fixed; inset: 0; z-index: 200; background: rgba(7, 10, 18, 0.92);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      display: none; flex-direction: column; align-items: center; justify-content: center; padding: 18px; gap: 12px;
+    }
+    .lb.open { display: flex; }
+    .lb img { max-width: 94vw; max-height: 80vh; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.55); object-fit: contain; }
+    .lb-bar { display: flex; align-items: center; gap: 12px; color: #fff; font-size: 13.5px; font-weight: 700; }
+    .lb-btn {
+      height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.12); color: #fff; font-size: 13px; font-weight: 700;
+    }
+
     /* Footer */
     .foot {
       background: var(--card); border: 1px solid var(--sep); border-radius: 24px; padding: 18px 20px;
@@ -280,12 +338,14 @@
       .bento { grid-template-columns: 1fr; }
       .tile.wide { grid-column: span 1; }
       .ai-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .demo-grid-mac, .demo-grid-ios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 600px) {
       .wrap { padding: 12px 12px 44px; gap: 14px; }
       .hero { padding: 18px 14px; border-radius: 24px; }
       .split-visual { grid-template-columns: 1fr; }
       .auto-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .demo-grid-mac, .demo-grid-ios { grid-template-columns: 1fr; }
       .mrow { flex-wrap: wrap; }
       .mvs { width: 100%; justify-content: flex-end; }
     }
@@ -478,6 +538,56 @@
           <circle cx="868" cy="274" r="4.5" fill="var(--label3)"/>
           <circle cx="900" cy="274" r="4.5" fill="var(--label3)"/>
         </svg>
+      </div>
+    </section>
+
+    <!-- REAL USAGE DEMO SCREENSHOTS GALLERY (macOS + iPhone + iPad) -->
+    <section class="gallery-card" id="demo-thuc-te">
+      <div class="sec-title" style="margin-bottom:0;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="demos/zola_icon_red.png" alt="Zola Icon Đỏ" width="38" height="38" style="border-radius:10px;display:block;flex-shrink:0;" />
+          <div>
+            <h2 style="margin:0;">Ảnh chụp sử dụng thực tế</h2>
+            <div style="font-size:12px;color:var(--label2);font-weight:600;">Bấm vào bất kỳ hình nào để phóng to toàn màn hình (ESC để đóng)</div>
+          </div>
+        </div>
+        <div class="g-tabs" id="galleryTabs">
+          <button class="gtab active" data-dev="all">Tất cả (6)</button>
+          <button class="gtab" data-dev="mac">macOS Native</button>
+          <button class="gtab" data-dev="ios">iPhone &amp; iPad</button>
+        </div>
+      </div>
+
+      <!-- Row 1: macOS Native Real Screenshots -->
+      <div class="demo-grid-mac" data-group="mac">
+        <div class="shot-card" onclick="openLb(0)">
+          <div class="shot-frame"><img src="demos/demo_mac_chat.jpg" alt="Zola macOS Chat — Ảnh dọc không crop, thoại, ẩn danh" loading="lazy" /></div>
+          <div class="shot-cap"><b>Chat macOS · Ảnh đúng tỷ lệ</b><span class="shot-tag">macOS</span></div>
+        </div>
+        <div class="shot-card" onclick="openLb(1)">
+          <div class="shot-frame"><img src="demos/demo_mac_settings.jpg" alt="Zola macOS Cài đặt 4 hãng AI trực tiếp" loading="lazy" /></div>
+          <div class="shot-cap"><b>Cài đặt 4 hãng AI &amp; Mod</b><span class="shot-tag green">AI 0.91s</span></div>
+        </div>
+        <div class="shot-card" onclick="openLb(2)">
+          <div class="shot-frame"><img src="demos/demo_mac_tools.jpg" alt="Zola macOS Công cụ & Radar chờ trả lời" loading="lazy" /></div>
+          <div class="shot-cap"><b>Công cụ Zola &amp; Radar rep</b><span class="shot-tag">macOS</span></div>
+        </div>
+      </div>
+
+      <!-- Row 2: iPhone & iPad Live Web App Screenshots -->
+      <div class="demo-grid-ios" data-group="ios">
+        <div class="shot-card" onclick="openLb(3)">
+          <div class="shot-frame phone-frame"><img src="demos/demo_iphone_chat.jpg" alt="Zola iPhone — Chép thoại 1 chạm & Chống thu hồi" loading="lazy" /></div>
+          <div class="shot-cap"><b>iPhone · Chép thoại &amp; Thu hồi</b><span class="shot-tag red">iOS 27</span></div>
+        </div>
+        <div class="shot-card" onclick="openLb(4)">
+          <div class="shot-frame phone-frame"><img src="demos/demo_iphone_dark.jpg" alt="Zola iPhone Chế độ Tối Navy — 4 AI & Zola Mod" loading="lazy" /></div>
+          <div class="shot-cap"><b>iPhone Dark · 4 AI &amp; Mod</b><span class="shot-tag green">Tối Navy</span></div>
+        </div>
+        <div class="shot-card" onclick="openLb(5)">
+          <div class="shot-frame" style="margin:auto 0;"><img src="demos/demo_ipad_split.jpg" alt="Zola iPad Split-View 2 cột kéo giãn" loading="lazy" /></div>
+          <div class="shot-cap"><b>iPad · Chia 2 cột kéo giãn</b><span class="shot-tag red">iPadOS</span></div>
+        </div>
       </div>
     </section>
 
@@ -914,7 +1024,52 @@
 
   </main>
 
+  <!-- FULLSCREEN DEMO LIGHTBOX -->
+  <div class="lb" id="lb" onclick="if(event.target===this)closeLb()">
+    <img id="lbImg" src="" alt="Xem hình demo Zola" />
+    <div class="lb-bar">
+      <button class="lb-btn" onclick="stepLb(-1)">← Trước</button>
+      <span id="lbCap"></span>
+      <button class="lb-btn" onclick="stepLb(1)">Sau →</button>
+      <button class="lb-btn" onclick="closeLb()">Đóng (ESC)</button>
+    </div>
+  </div>
+
   <script>
+    const SHOTS = [
+      { src: 'demos/demo_mac_chat.jpg', cap: 'macOS Native 120fps · Ảnh dọc giữ nguyên tỷ lệ gốc, thoại & chế độ Ẩn danh' },
+      { src: 'demos/demo_mac_settings.jpg', cap: 'macOS Cài đặt · 4 hãng AI trực tiếp (Gemini · Claude · ChatGPT · Local Ollama)' },
+      { src: 'demos/demo_mac_tools.jpg', cap: 'macOS Công cụ Zola · Radar Chờ trả lời, Kho Tài liệu & Tự động hoá' },
+      { src: 'demos/demo_iphone_chat.jpg', cap: 'iPhone Web App · Chép tin nhắn thoại 53s thành chữ, Chống thu hồi & React 10x' },
+      { src: 'demos/demo_iphone_dark.jpg', cap: 'iPhone Dark Navy · Icon đỏ Zola, 4 hãng AI & công tắc Zola Mod xanh' },
+      { src: 'demos/demo_ipad_split.jpg', cap: 'iPad Split-View · 2 cột kéo giãn tự do, đồng bộ trực tiếp không mất phiên Zalo' }
+    ];
+    let lbIdx = 0;
+    function openLb(i) {
+      lbIdx = i;
+      document.getElementById('lbImg').src = SHOTS[lbIdx].src;
+      document.getElementById('lbCap').textContent = SHOTS[lbIdx].cap;
+      document.getElementById('lb').classList.add('open');
+    }
+    function closeLb() { document.getElementById('lb').classList.remove('open'); }
+    function stepLb(d) { openLb((lbIdx + d + SHOTS.length) % SHOTS.length); }
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('lb').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') stepLb(-1);
+      if (e.key === 'ArrowRight') stepLb(1);
+    });
+
+    document.querySelectorAll('#galleryTabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dev = btn.dataset.dev;
+        document.querySelectorAll('#galleryTabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('#demo-thuc-te [data-group]').forEach(g => {
+          g.style.display = (dev === 'all' || g.dataset.group === dev) ? '' : 'none';
+        });
+      });
+    });
+
     function toggleTheme() {
       const dark = document.documentElement.classList.toggle('dark');
       document.getElementById('tIco').textContent = dark ? '☀' : '☾';
