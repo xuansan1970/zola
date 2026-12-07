@@ -3,46 +3,49 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Zola 7.5 — Visual Showcase vs. Zalo Gốc</title>
-  <meta name="description" content="So sánh trực quan Zola 7.5 vs Zalo gốc: Chép thoại 1 chạm, Chống thu hồi, 4 hãng AI 0.91s, Ảnh không crop + ESC, Kho tài liệu có logo nhóm, iPhone/iPad 0 mất phiên." />
-  <meta property="og:title" content="Zola 7.5 — Mọi thứ Zalo gốc không làm được" />
-  <meta property="og:description" content="Native macOS 120fps + Web App iPhone/iPad • Chép thoại 2s • Chống thu hồi • 4 hãng AI • Không mất phiên Zalo." />
+  <title>Zola 8.0 — Trọn bộ tính năng &amp; So sánh với Zalo Gốc</title>
+  <meta name="description" content="Zola 8.0 cho macOS Native 120Hz &amp; Web App iPhone/iPad: Màu chuẩn Zalo PC, Avatar nhóm ghép 4, Gemini 4 Hydrogen &amp; Claude Agent đọc nguyên tháng, trọn bộ zBusiness Pro · zCloud · zStyle miễn phí, Bình chọn trực tiếp, Tách cửa sổ Pop-out, Chép thoại 1 chạm &amp; Chống thu hồi." />
+  <meta property="og:title" content="Zola 8.0 — Vượt xa Zalo gốc trên macOS, iPhone &amp; iPad" />
+  <meta property="og:description" content="Native macOS 120Hz • Gemini 4 Hydrogen &amp; Claude đọc full lịch sử • Trọn bộ zBusiness Pro, zCloud &amp; zStyle miễn phí • Bình chọn trực tiếp • Tách cửa sổ Pop-out • 0 mất phiên." />
   <meta name="theme-color" content="#E4022D" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E4022D'/%3E%3Crect x='13' y='15' width='38' height='30' rx='10' fill='%23fff'/%3E%3Cpolygon points='21,42 16,52 30,43' fill='%23fff'/%3E%3Cpath d='M23.5 23.5H40.5L23.5 36.5H40.5' fill='none' stroke='%23E4022D' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #F2F2F7;
+      --bg: #F3F5F8;
       --card: #FFFFFF;
-      --card2: #F6F7FB;
-      --label: #0B0F1A;
-      --label2: rgba(45, 50, 64, 0.68);
-      --label3: rgba(45, 50, 64, 0.40);
+      --card2: #F7F8FB;
+      --chat-bg: #EBEEF2;
+      --label: #0F172A;
+      --label2: rgba(15, 23, 42, 0.66);
+      --label3: rgba(15, 23, 42, 0.42);
       --sep: rgba(15, 23, 42, 0.09);
       --fill: rgba(120, 120, 128, 0.11);
       --brand: #E4022D;
-      --blue: #0088FF;
-      --green: #34C759;
-      --red: #FF383C;
-      --orange: #FF8D28;
-      --indigo: #6155F5;
-      --glass: rgba(255, 255, 255, 0.82);
-      --shadow: 0 10px 34px -12px rgba(15, 20, 34, 0.10);
+      --blue: #0068FF;
+      --green: #16A34A;
+      --red: #EF4444;
+      --orange: #F97316;
+      --indigo: #6366F1;
+      --claude: #D97757;
+      --glass: rgba(255, 255, 255, 0.86);
+      --shadow: 0 10px 34px -12px rgba(15, 23, 42, 0.09);
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
     }
     .dark {
-      --bg: #0F1422;
-      --card: #1A2134;
-      --card2: #131A2C;
-      --label: #F2F5FB;
-      --label2: rgba(235, 235, 245, 0.72);
-      --label3: rgba(235, 235, 245, 0.40);
-      --sep: rgba(255, 255, 255, 0.10);
-      --fill: rgba(255, 255, 255, 0.09);
-      --blue: #0091FF;
-      --green: #30D158;
-      --red: #FF453A;
-      --orange: #FF9F0A;
-      --glass: rgba(26, 33, 52, 0.84);
+      --bg: #181A1D;
+      --card: #262A31;
+      --card2: #1D2128;
+      --chat-bg: #1D2128;
+      --label: #F1F5F9;
+      --label2: rgba(226, 232, 240, 0.72);
+      --label3: rgba(226, 232, 240, 0.44);
+      --sep: rgba(255, 255, 255, 0.09);
+      --fill: rgba(255, 255, 255, 0.08);
+      --blue: #3B82F6;
+      --green: #22C55E;
+      --red: #F87171;
+      --orange: #FB923C;
+      --glass: rgba(24, 26, 29, 0.88);
       --shadow: 0 14px 40px -12px rgba(0, 0, 0, 0.50);
     }
 
@@ -50,11 +53,12 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0; padding: 0; background: var(--bg); color: var(--label);
-      font-family: var(--font); font-size: 14px; line-height: 1.4;
+      font-family: var(--font); font-size: 14px; line-height: 1.45;
       -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
     .tnum { font-variant-numeric: tabular-nums; }
     button { font: inherit; color: inherit; cursor: pointer; }
+    a { color: inherit; }
 
     /* Topbar */
     .topbar {
@@ -63,22 +67,32 @@
       border-bottom: 1px solid var(--sep);
     }
     .topbar-in {
-      max-width: 1120px; margin: 0 auto; padding: 10px 16px;
+      max-width: 1140px; margin: 0 auto; padding: 10px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: inherit; }
+    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: inherit; flex-shrink: 0; }
     .brand b { font-size: 17px; letter-spacing: -0.3px; }
-    .pill-red { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(228,2,45,.13); color: var(--brand); }
+    .pill-red { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(228,2,45,.12); color: var(--brand); }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 13px; font-weight: 600; color: var(--label2); }
+    .nav-links a { text-decoration: none; transition: color .15s; white-space: nowrap; }
+    .nav-links a:hover { color: var(--label); }
+    .nav-acts { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .demo-cta {
+      height: 34px; padding: 0 13px; border-radius: 999px; text-decoration: none;
+      background: var(--brand); color: #fff; font-size: 12.5px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
     .theme-btn {
       height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--sep);
       background: var(--card); font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
+      white-space: nowrap;
     }
 
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 56px; display: flex; flex-direction: column; gap: 20px; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 20px 16px 56px; display: flex; flex-direction: column; gap: 20px; }
 
     /* HERO VISUAL STAGE */
     .hero {
-      background: var(--card); border: 1px solid var(--sep); border-radius: 32px;
+      background: var(--card); border: 1px solid var(--sep); border-radius: 30px;
       padding: 26px 26px 22px; box-shadow: var(--shadow); overflow: hidden; position: relative;
     }
     .hero-top {
@@ -86,35 +100,44 @@
       position: relative; z-index: 2;
     }
     .hero h1 {
-      margin: 0; font-size: clamp(28px, 4.4vw, 46px); line-height: 1.1; font-weight: 900; letter-spacing: -1px;
+      margin: 0; font-size: clamp(27px, 4.3vw, 45px); line-height: 1.1; font-weight: 900; letter-spacing: -1px;
     }
     .hero h1 em { font-style: normal; color: var(--brand); }
-    .hero-sub { margin: 0; font-size: clamp(14px, 1.8vw, 17px); color: var(--label2); font-weight: 500; }
+    .hero-sub { margin: 0; max-width: 780px; font-size: clamp(13.5px, 1.7vw, 16.5px); color: var(--label2); font-weight: 500; }
+
+    /* New in 8.0 Ribbon Pills */
+    .new-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 2px;
+    }
+    .npill {
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--card2); border: 1px solid var(--sep); color: var(--label);
+    }
 
     /* Stat Icon Chips */
     .stat-strip {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
-      width: 100%; max-width: 820px; margin-top: 8px;
+      width: 100%; max-width: 860px; margin-top: 8px;
     }
     .stat-chip {
       background: var(--card2); border: 1px solid var(--sep); border-radius: 18px;
-      padding: 11px 12px; display: flex; align-items: center; gap: 10px; text-align: left;
+      padding: 11px 12px; display: flex; align-items: center; gap: 10px; text-align: left; min-width: 0;
     }
     .stat-ico {
       width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
     }
-    .stat-val { font-size: 18px; font-weight: 900; line-height: 1.1; letter-spacing: -0.4px; }
-    .stat-lbl { font-size: 11.5px; color: var(--label2); font-weight: 600; margin-top: 1px; }
+    .stat-val { font-size: 17px; font-weight: 900; line-height: 1.1; letter-spacing: -0.4px; }
+    .stat-lbl { font-size: 11.5px; color: var(--label2); font-weight: 600; margin-top: 2px; }
 
     /* Hero MacBook + iPhone Device Illustration */
     .device-stage {
       margin-top: 20px;
-      background: radial-gradient(circle at 50% 0%, rgba(228, 2, 45, 0.08), transparent 65%), var(--card2);
+      background: radial-gradient(circle at 50% 0%, rgba(228, 2, 45, 0.06), transparent 65%), var(--card2);
       border: 1px solid var(--sep); border-radius: 24px; padding: 18px 14px 10px;
     }
 
-    /* VISUAL ICON MATRIX (Zalo Gốc vs Zola — ZERO WALL OF TEXT!) */
+    /* VISUAL ICON MATRIX */
     .matrix-card {
       background: var(--card); border: 1px solid var(--sep); border-radius: 28px;
       padding: 20px; box-shadow: var(--shadow);
@@ -123,7 +146,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       margin-bottom: 14px;
     }
-    .sec-title h2 { margin: 0; font-size: clamp(19px, 2.5vw, 24px); font-weight: 800; letter-spacing: -0.4px; }
+    .sec-title h2 { margin: 0; font-size: clamp(19px, 2.4vw, 24px); font-weight: 800; letter-spacing: -0.4px; }
     .legend { display: flex; gap: 10px; font-size: 12px; font-weight: 700; }
     .legend span { display: inline-flex; align-items: center; gap: 5px; }
 
@@ -131,24 +154,24 @@
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
     }
     .mrow {
-      background: var(--card2); border: 1px solid var(--sep); border-radius: 16px;
-      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--card2); border: 1px solid var(--sep); border-radius: 15px;
+      padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0;
     }
     .mfeat { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .mico {
-      width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
+      width: 31px; height: 31px; border-radius: 9px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
     }
-    .mname { font-size: 13px; font-weight: 700; line-height: 1.25; }
-    .mvs { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .mname { font-size: 12.8px; font-weight: 700; line-height: 1.25; min-width: 0; }
+    .mvs { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .tag-no {
-      font-size: 11.5px; font-weight: 700; padding: 4px 8px; border-radius: 999px;
-      background: rgba(255, 56, 60, 0.12); color: var(--red); display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; padding: 3.5px 8px; border-radius: 999px;
+      background: rgba(239, 68, 68, 0.12); color: var(--red); display: inline-flex; align-items: center; gap: 3px;
       white-space: nowrap;
     }
     .tag-yes {
-      font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
-      background: rgba(52, 199, 89, 0.16); color: var(--green); display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; padding: 3.5px 8.5px; border-radius: 999px;
+      background: rgba(22, 163, 74, 0.15); color: var(--green); display: inline-flex; align-items: center; gap: 3px;
       white-space: nowrap;
     }
 
@@ -157,23 +180,26 @@
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
     }
     .tile {
-      background: var(--card); border: 1px solid var(--sep); border-radius: 28px;
+      background: var(--card); border: 1px solid var(--sep); border-radius: 26px;
       padding: 18px; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; gap: 12px;
+      display: flex; flex-direction: column; gap: 12px; min-width: 0;
       transition: transform .18s ease;
     }
     .tile:hover { transform: translateY(-2px); }
     .tile.wide { grid-column: span 2; }
-    .tile-hdr { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .tile-title { display: flex; align-items: center; gap: 10px; }
+    .tile-hdr { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .tile-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .tile-ico {
-      width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
     }
     .tile h3 { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.25px; }
     .try-badge {
       font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
-      background: rgba(0, 136, 255, 0.13); color: var(--blue); flex-shrink: 0;
+      background: rgba(0, 104, 255, 0.11); color: var(--blue); flex-shrink: 0;
+    }
+    .try-badge.new {
+      background: rgba(228, 2, 45, 0.12); color: var(--brand);
     }
 
     /* Before / After Split Visual Stage */
@@ -181,13 +207,13 @@
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
     }
     .pane-bad, .pane-good {
-      border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+      border-radius: 18px; padding: 13px; display: flex; flex-direction: column; gap: 9px; min-width: 0;
     }
     .pane-bad {
-      background: rgba(255, 56, 60, 0.055); border: 1px dashed rgba(255, 56, 60, 0.30);
+      background: rgba(239, 68, 68, 0.055); border: 1px dashed rgba(239, 68, 68, 0.30);
     }
     .pane-good {
-      background: var(--card2); border: 1.5px solid rgba(52, 199, 89, 0.35);
+      background: var(--card2); border: 1.5px solid rgba(22, 163, 74, 0.34);
     }
     .pane-lbl {
       display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800;
@@ -198,8 +224,8 @@
 
     /* Interactive Mini UI Pieces */
     .ui-bubble {
-      background: var(--card); border: 1px solid var(--sep); border-radius: 16px; padding: 11px 12px;
-      box-shadow: 0 4px 14px -6px rgba(0,0,0,.08);
+      background: var(--card); border: 1px solid var(--sep); border-radius: 14px; padding: 10px 12px;
+      box-shadow: 0 4px 14px -6px rgba(0,0,0,.07);
     }
     .wave rect { transform-box: fill-box; transform-origin: center; animation: wv 1.1s ease-in-out infinite; }
     .wave rect:nth-child(2n) { animation-delay: .18s; }
@@ -211,7 +237,67 @@
       font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;
     }
 
-    /* Interactive Draggable Split Demo (Card 5!) */
+    /* zBusiness Pro / zCloud / zStyle 6-card Grid */
+    .pro-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    }
+    .pro-box {
+      background: var(--card2); border: 1px solid var(--sep); border-radius: 18px;
+      padding: 13px; display: flex; flex-direction: column; gap: 6px; min-width: 0;
+    }
+    .pro-box-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pro-tag {
+      font-size: 10.5px; font-weight: 800; padding: 2.5px 8px; border-radius: 999px;
+      background: rgba(0, 104, 255, 0.11); color: var(--blue); white-space: nowrap;
+    }
+    .pro-tag.green { background: rgba(22, 163, 74, 0.14); color: var(--green); }
+    .pro-tag.orange { background: rgba(249, 115, 22, 0.14); color: var(--orange); }
+    .pro-tag.indigo { background: rgba(99, 102, 241, 0.14); color: var(--indigo); }
+    .pro-box b { font-size: 13.5px; line-height: 1.25; }
+    .pro-box p { margin: 0; font-size: 12px; color: var(--label2); line-height: 1.4; }
+
+    /* Interactive zStyle Wallpaper Strip */
+    .wp-stage {
+      border-radius: 16px; padding: 12px 14px; border: 1px solid var(--sep);
+      display: flex; flex-direction: column; gap: 10px; transition: background .25s ease;
+      background: var(--chat-bg);
+    }
+    .wp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .wp-chip {
+      height: 28px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--sep);
+      background: var(--card); font-size: 11.5px; font-weight: 700; color: var(--label);
+    }
+    .wp-chip.active { background: var(--blue); color: #fff; border-color: transparent; }
+
+    /* Interactive Poll Widget */
+    .poll-box {
+      background: var(--card2); border: 1px solid var(--sep); border-radius: 18px;
+      padding: 13px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .poll-opt {
+      position: relative; overflow: hidden; border-radius: 11px; border: 1px solid var(--sep);
+      background: var(--card); padding: 8px 11px; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; width: 100%; text-align: left; font-size: 12.5px; font-weight: 600;
+    }
+    .poll-opt.voted { border-color: var(--blue); }
+    .poll-bar {
+      position: absolute; left: 0; top: 0; bottom: 0; background: rgba(0, 104, 255, 0.13);
+      transition: width .24s ease; pointer-events: none;
+    }
+    .poll-opt span { position: relative; z-index: 1; }
+
+    /* 4-Member Collage Avatar Preview */
+    .collage-av {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5px; padding: 1.5px;
+      background: var(--card); border: 1px solid var(--sep); overflow: hidden;
+    }
+    .collage-av i {
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-style: normal; font-size: 8px; font-weight: 900; color: #fff;
+    }
+
+    /* Interactive Draggable Split Demo */
     .drag-box {
       display: flex; background: var(--card); border: 1px solid var(--sep);
       border-radius: 16px; overflow: hidden; height: 154px; user-select: none; touch-action: none;
@@ -239,16 +325,27 @@
       padding: 7px 9px; border-radius: 10px; background: var(--card2); font-size: 12px;
     }
 
-    /* AI Speed Visual Bars */
+    /* AI Speed Visual Bars + Context Sync Demo */
     .ai-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
     .ai-tile {
-      background: var(--card2); border: 1.5px solid var(--sep); border-radius: 20px; padding: 13px;
+      background: var(--card2); border: 1.5px solid var(--sep); border-radius: 18px; padding: 13px;
       display: flex; flex-direction: column; gap: 8px; cursor: pointer; text-align: left;
-      transition: border-color .15s, transform .15s;
+      transition: border-color .15s, transform .15s; min-width: 0;
     }
     .ai-tile.active { border-color: var(--blue); background: var(--card); }
     .ai-bar-bg { height: 6px; border-radius: 99px; background: var(--fill); overflow: hidden; }
     .ai-bar-fg { height: 100%; border-radius: 99px; }
+
+    .ai-ctx-bar {
+      background: var(--card2); border: 1px solid var(--sep); border-radius: 16px; padding: 12px 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .ai-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ai-tab {
+      height: 30px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--sep);
+      background: var(--card); font-size: 12px; font-weight: 700;
+    }
+    .ai-tab.active { background: var(--blue); color: #fff; border-color: transparent; }
 
     /* Switches */
     .sw {
@@ -264,11 +361,11 @@
     .auto-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     .auto-cell {
       background: var(--card2); border: 1px solid var(--sep); border-radius: 16px; padding: 12px 8px;
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; min-width: 0;
     }
     .auto-cell b { font-size: 12.5px; }
 
-    /* Real Demo Screenshot Gallery (macOS + iPhone + iPad) */
+    /* Real Demo Screenshot Gallery */
     .gallery-card {
       background: var(--card); border: 1px solid var(--sep); border-radius: 28px;
       padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px;
@@ -281,10 +378,7 @@
       font-size: 12.5px; font-weight: 700; transition: all .15s;
     }
     .gtab.active { background: var(--brand); border-color: transparent; color: #fff; }
-    .demo-grid-mac {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
-    }
-    .demo-grid-ios {
+    .demo-grid-mac, .demo-grid-ios {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
     }
     .shot-card {
@@ -307,12 +401,12 @@
     .shot-cap b { font-size: 13px; line-height: 1.25; }
     .shot-tag {
       font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
-      background: rgba(0,136,255,.12); color: var(--blue); flex-shrink: 0;
+      background: rgba(0,104,255,.12); color: var(--blue); flex-shrink: 0;
     }
     .shot-tag.red { background: rgba(228,2,45,.12); color: var(--brand); }
-    .shot-tag.green { background: rgba(52,199,89,.15); color: var(--green); }
+    .shot-tag.green { background: rgba(22,163,74,.15); color: var(--green); }
 
-    /* Lightbox Overlay (ESC / Arrows) */
+    /* Lightbox Overlay */
     .lb {
       position: fixed; inset: 0; z-index: 200; background: rgba(7, 10, 18, 0.92);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -320,7 +414,7 @@
     }
     .lb.open { display: flex; }
     .lb img { max-width: 94vw; max-height: 80vh; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.55); object-fit: contain; }
-    .lb-bar { display: flex; align-items: center; gap: 12px; color: #fff; font-size: 13.5px; font-weight: 700; }
+    .lb-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; color: #fff; font-size: 13px; font-weight: 700; }
     .lb-btn {
       height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22);
       background: rgba(255,255,255,.12); color: #fff; font-size: 13px; font-weight: 700;
@@ -332,22 +426,32 @@
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
       .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .mgrid { grid-template-columns: 1fr; }
       .bento { grid-template-columns: 1fr; }
       .tile.wide { grid-column: span 1; }
       .ai-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .demo-grid-mac, .demo-grid-ios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    /* Galaxy Z Fold inner screen & mid-size tablets */
+    @media (min-width: 600px) and (max-width: 920px) and (min-height: 600px) {
+      .pro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 600px) {
       .wrap { padding: 12px 12px 44px; gap: 14px; }
-      .hero { padding: 18px 14px; border-radius: 24px; }
+      .hero { padding: 18px 14px; border-radius: 22px; }
+      .matrix-card, .gallery-card, .tile { padding: 14px; border-radius: 22px; }
       .split-visual { grid-template-columns: 1fr; }
+      .pro-grid { grid-template-columns: 1fr; }
       .auto-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .demo-grid-mac, .demo-grid-ios { grid-template-columns: 1fr; }
       .mrow { flex-wrap: wrap; }
       .mvs { width: 100%; justify-content: flex-end; }
+      .demo-cta span { display: none; }
     }
   </style>
 </head>
@@ -371,11 +475,22 @@
           <path d="M23.5 23.5 H40.5 L23.5 36.5 H40.5" fill="none" stroke="#DC042A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <b>Zola</b>
-        <span class="pill-red">v7.5</span>
+        <span class="pill-red">v8.0</span>
       </a>
-      <button class="theme-btn" onclick="toggleTheme()">
-        <span id="tIco">☾</span><span id="tTxt">Tối</span>
-      </button>
+
+      <nav class="nav-links" aria-label="Điều hướng">
+        <a href="#so-sanh">So sánh</a>
+        <a href="#ai-agent">AI Agent</a>
+        <a href="#zbusiness-pro">zBusiness &amp; zStyle</a>
+        <a href="#demo-thuc-te">Ảnh thực tế</a>
+      </nav>
+
+      <div class="nav-acts">
+        <a class="demo-cta" href="web-demo.html">Demo Web <span>↗</span></a>
+        <button class="theme-btn" onclick="toggleTheme()">
+          <span id="tIco">☾</span><span id="tTxt">Tối</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -384,156 +499,184 @@
     <!-- HERO: BIG VISUAL MOCKUP + 4 ICON STATS -->
     <section class="hero">
       <div class="hero-top">
-        <span class="pill-red">macOS Native 120fps · Web App iPhone &amp; iPad</span>
-        <h1>Zola — <em>Vượt xa Zalo gốc</em></h1>
-        <p class="hero-sub">Chép thoại 1 chạm · Chống thu hồi · 4 hãng AI · Dùng iPhone/iPad không mất phiên</p>
+        <span class="pill-red">macOS Native 120Hz · Trọn bộ zBusiness Pro + zCloud + zStyle · Web App iPhone &amp; iPad</span>
+        <h1>Zola 8.0 — <em>Vượt xa Zalo gốc</em></h1>
+        <p class="hero-sub">Giao diện &amp; bảng màu chuẩn Zalo PC siêu mượt · Gemini 4 Hydrogen &amp; Claude đọc nguyên tháng · Trọn bộ Business Pro, Dịch tự động &amp; Hình nền zStyle miễn phí</p>
+
+        <div class="new-pills">
+          <span class="npill">✦ Gemini 4 Hydrogen + Claude</span>
+          <span class="npill">⚡ Cuộn 120Hz siêu mượt</span>
+          <span class="npill">📊 Bình chọn tương tác</span>
+          <span class="npill">🪟 Tách cửa sổ Pop-out</span>
+          <span class="npill">🌐 Dịch tự động 5 ngôn ngữ</span>
+          <span class="npill">🎨 Hình nền zStyle</span>
+          <span class="npill">📣 Broadcast 50 người</span>
+          <span class="npill">👥 Avatar nhóm ghép 4</span>
+        </div>
 
         <div class="stat-strip">
           <div class="stat-chip">
-            <div class="stat-ico" style="background:rgba(52,199,89,.15);color:var(--green);">
+            <div class="stat-ico" style="background:rgba(22,163,74,.14);color:var(--green);">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>
             </div>
-            <div><div class="stat-val tnum" style="color:var(--green);">0.91s</div><div class="stat-lbl">AI trực tiếp</div></div>
+            <div><div class="stat-val tnum" style="color:var(--green);">Gemini 4</div><div class="stat-lbl">Hydrogen + Claude</div></div>
           </div>
           <div class="stat-chip">
-            <div class="stat-ico" style="background:rgba(0,136,255,.15);color:var(--blue);">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            <div class="stat-ico" style="background:rgba(0,104,255,.14);color:var(--blue);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             </div>
-            <div><div class="stat-val tnum" style="color:var(--blue);">2.05s</div><div class="stat-lbl">Chép thoại 53s</div></div>
+            <div><div class="stat-val tnum" style="color:var(--blue);">120Hz</div><div class="stat-lbl">Cuộn Native mượt</div></div>
           </div>
           <div class="stat-chip">
-            <div class="stat-ico" style="background:rgba(228,2,45,.13);color:var(--brand);">
+            <div class="stat-ico" style="background:rgba(228,2,45,.12);color:var(--brand);">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
             </div>
             <div><div class="stat-val tnum" style="color:var(--brand);">0 văng</div><div class="stat-lbl">iPhone &amp; iPad</div></div>
           </div>
           <div class="stat-chip">
-            <div class="stat-ico" style="background:rgba(255,141,40,.15);color:var(--orange);">
+            <div class="stat-ico" style="background:rgba(249,115,22,.14);color:var(--orange);">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
-            <div><div class="stat-val tnum" style="color:var(--orange);">100%</div><div class="stat-lbl">Giữ tin thu hồi</div></div>
+            <div><div class="stat-val tnum" style="color:var(--orange);">0đ</div><div class="stat-lbl">Full Pro &amp; zStyle</div></div>
           </div>
         </div>
       </div>
 
-      <!-- VISUAL HERO ILLUSTRATION: MACBOOK + IPHONE ECOSYSTEM -->
+      <!-- VISUAL HERO ILLUSTRATION: MACBOOK (ZALO PC THEME + AI SIDEBAR) + IPHONE -->
       <div class="device-stage">
-        <svg viewBox="0 0 960 330" style="width:100%;height:auto;display:block;" role="img" aria-label="Minh hoạ Zola trên MacBook và iPhone">
+        <svg viewBox="0 0 960 330" style="width:100%;height:auto;display:block;" role="img" aria-label="Minh hoạ Zola 8.0 trên MacBook và iPhone">
           <!-- MacBook Window Frame -->
-          <rect x="24" y="16" width="668" height="296" rx="22" fill="var(--card)" stroke="var(--sep)" stroke-width="2"/>
-          <!-- Traffic Lights + Red Nav Rail -->
-          <rect x="24" y="16" width="54" height="296" rx="22" fill="#E4022D"/>
-          <rect x="58" y="16" width="20" height="296" fill="#E4022D"/>
-          <circle cx="40" cy="34" r="4.5" fill="rgba(255,255,255,0.65)"/>
-          <circle cx="54" cy="34" r="4.5" fill="rgba(255,255,255,0.45)"/>
-          <circle cx="51" cy="70" r="14" fill="#fff"/>
-          <path d="M45 65 H57 L45 75 H57" fill="none" stroke="#E4022D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="38" y="102" width="26" height="26" rx="8" fill="rgba(255,255,255,0.25)"/>
-          <rect x="38" y="138" width="26" height="26" rx="8" fill="rgba(255,255,255,0.12)"/>
-          <rect x="38" y="174" width="26" height="26" rx="8" fill="rgba(255,255,255,0.12)"/>
-          <rect x="38" y="210" width="26" height="26" rx="8" fill="rgba(255,255,255,0.12)"/>
+          <rect x="20" y="14" width="676" height="300" rx="22" fill="var(--card)" stroke="var(--sep)" stroke-width="2"/>
+          <!-- Nav Rail (Official Zalo PC style) -->
+          <rect x="20" y="14" width="52" height="300" rx="22" fill="#181A1D"/>
+          <rect x="52" y="14" width="20" height="300" fill="#181A1D"/>
+          <circle cx="37" cy="32" r="4.2" fill="#FF5F56"/>
+          <circle cx="51" cy="32" r="4.2" fill="#FFBD2E"/>
+          <circle cx="46" cy="68" r="14" fill="#E4022D"/>
+          <path d="M40 63 H52 L40 73 H52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="33" y="98" width="26" height="26" rx="8" fill="rgba(255,255,255,0.20)"/>
+          <rect x="33" y="132" width="26" height="26" rx="8" fill="rgba(255,255,255,0.08)"/>
+          <rect x="33" y="166" width="26" height="26" rx="8" fill="rgba(217,119,87,0.30)"/>
+          <rect x="33" y="200" width="26" height="26" rx="8" fill="rgba(0,104,255,0.35)"/>
 
           <!-- Sidebar Column -->
-          <rect x="78" y="16" width="166" height="296" fill="var(--card2)"/>
-          <line x1="244" y1="16" x2="244" y2="312" stroke="var(--sep)" stroke-width="1.5"/>
-          <!-- Draggable resize pill -->
-          <rect x="242" y="140" width="4" height="36" rx="2" fill="#0088FF"/>
-          <rect x="90" y="30" width="142" height="26" rx="13" fill="var(--card)" stroke="var(--sep)"/>
-          <text x="104" y="47" font-size="11" fill="var(--label2)">Tìm xuyên 395K tin...</text>
-          <!-- Chat List Items -->
-          <rect x="88" y="68" width="146" height="44" rx="12" fill="rgba(0,136,255,0.13)"/>
-          <circle cx="108" cy="90" r="13" fill="#0088FF"/>
-          <text x="108" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">M</text>
-          <text x="128" y="86" font-size="11.5" font-weight="700" fill="var(--label)">Nhóm Dự án</text>
-          <text x="128" y="101" font-size="10.5" fill="var(--label2)">[Thoại 53s] ✓</text>
+          <rect x="72" y="14" width="154" height="300" fill="var(--card2)"/>
+          <line x1="226" y1="14" x2="226" y2="314" stroke="var(--sep)" stroke-width="1.5"/>
+          <rect x="82" y="28" width="134" height="25" rx="8" fill="var(--card)" stroke="var(--sep)"/>
+          <text x="94" y="44" font-size="10.5" fill="var(--label2)">Tìm hội thoại (⌘K)</text>
+          <!-- Filter tabs incl. Người lạ -->
+          <rect x="82" y="60" width="38" height="17" rx="8.5" fill="#0068FF"/>
+          <text x="101" y="72" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">Tất cả</text>
+          <rect x="124" y="60" width="44" height="17" rx="8.5" fill="var(--card)"/>
+          <text x="146" y="72" text-anchor="middle" font-size="9" font-weight="700" fill="var(--label2)">Chờ rep</text>
+          <rect x="172" y="60" width="44" height="17" rx="8.5" fill="rgba(249,115,22,0.16)"/>
+          <text x="194" y="72" text-anchor="middle" font-size="9" font-weight="700" fill="#F97316">Người lạ</text>
 
-          <circle cx="108" cy="136" r="13" fill="#34C759"/>
-          <text x="108" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">A</text>
-          <text x="128" y="132" font-size="11.5" font-weight="700" fill="var(--label)">Anh Minh</text>
-          <text x="128" y="147" font-size="10.5" fill="#FF8D28">● Chờ trả lời</text>
+          <!-- Selected Group Row with 4-Member Collage Avatar -->
+          <rect x="80" y="86" width="138" height="44" rx="10" fill="rgba(0,104,255,0.14)"/>
+          <circle cx="96" cy="102" r="6" fill="#0068FF"/>
+          <circle cx="109" cy="102" r="6" fill="#16A34A"/>
+          <circle cx="96" cy="115" r="6" fill="#F97316"/>
+          <circle cx="109" cy="115" r="6" fill="#E4022D"/>
+          <text x="122" y="104" font-size="11" font-weight="700" fill="var(--label)">Team Campaign</text>
+          <text x="122" y="119" font-size="9.5" fill="var(--label2)">[Bình chọn] 4/5 ✓</text>
 
-          <circle cx="108" cy="182" r="13" fill="#6155F5"/>
-          <text x="108" y="186" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">☁</text>
-          <text x="128" y="178" font-size="11.5" font-weight="700" fill="var(--label)">Cloud của tôi</text>
-          <text x="128" y="193" font-size="10.5" fill="var(--label2)">Brief_2026.pdf</text>
+          <circle cx="102" cy="152" r="13" fill="#16A34A"/>
+          <text x="102" y="156" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">A</text>
+          <text x="122" y="148" font-size="11" font-weight="700" fill="var(--label)">Khách VIP</text>
+          <text x="122" y="162" font-size="9.5" fill="#F97316">● Dịch EN → VI</text>
+
+          <circle cx="102" cy="196" r="13" fill="#6366F1"/>
+          <text x="102" y="200" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">☁</text>
+          <text x="122" y="192" font-size="11" font-weight="700" fill="var(--label)">Cloud của tôi</text>
+          <text x="122" y="206" font-size="9.5" fill="var(--label2)">Catalog_2026.pdf</text>
 
           <!-- Chat Canvas -->
-          <!-- Top Chat Header with Stealth badge -->
-          <text x="262" y="42" font-size="13.5" font-weight="800" fill="var(--label)">Nhóm Dự án</text>
-          <rect x="528" y="26" width="76" height="22" rx="11" fill="rgba(97,85,245,0.14)"/>
-          <text x="566" y="41" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6155F5">● Ẩn danh</text>
-          <rect x="612" y="26" width="66" height="22" rx="11" fill="rgba(0,136,255,0.14)"/>
-          <text x="645" y="41" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0088FF">✦ AI 0.9s</text>
-          <line x1="244" y1="58" x2="692" y2="58" stroke="var(--sep)"/>
+          <rect x="226" y="56" width="276" height="258" fill="var(--chat-bg)"/>
+          <text x="240" y="39" font-size="12.5" font-weight="800" fill="var(--label)">Team Campaign</text>
+          <rect x="372" y="25" width="54" height="20" rx="10" fill="rgba(217,119,87,0.16)"/>
+          <text x="399" y="38.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#D97757">✳ Claude</text>
+          <rect x="431" y="25" width="60" height="20" rx="10" fill="rgba(0,104,255,0.14)"/>
+          <text x="461" y="38.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0068FF">✦ Gemini</text>
+          <line x1="226" y1="56" x2="696" y2="56" stroke="var(--sep)"/>
 
-          <!-- Voice + Transcript Bubble -->
-          <rect x="262" y="72" width="268" height="80" rx="15" fill="var(--card2)" stroke="var(--sep)"/>
-          <circle cx="282" cy="94" r="12" fill="#0088FF"/>
-          <polygon points="279,89 288,94 279,99" fill="#fff"/>
-          <rect x="302" y="88" width="3" height="12" rx="1.5" fill="#0088FF"/>
-          <rect x="309" y="84" width="3" height="20" rx="1.5" fill="#0088FF"/>
-          <rect x="316" y="87" width="3" height="14" rx="1.5" fill="#0088FF"/>
-          <rect x="323" y="83" width="3" height="22" rx="1.5" fill="#0088FF"/>
-          <rect x="330" y="89" width="3" height="10" rx="1.5" fill="#0088FF"/>
-          <text x="344" y="98" font-size="11" font-weight="700" fill="var(--label)">53s</text>
-          <rect x="372" y="83" width="66" height="21" rx="10.5" fill="rgba(0,136,255,0.15)"/>
-          <text x="405" y="97" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0088FF">Văn bản ✓</text>
-          <line x1="274" y1="114" x2="518" y2="114" stroke="var(--sep)"/>
-          <text x="274" y="131" font-size="11" fill="var(--label)">“Chốt lịch họp 14h30 ngày mai Q1 nha...”</text>
-          <text x="274" y="145" font-size="10" font-weight="700" fill="#0088FF">Sao chép · ✦ Hỏi AI</text>
+          <!-- Interactive Poll Card inside Chat -->
+          <rect x="240" y="68" width="248" height="90" rx="13" fill="var(--card)" stroke="var(--sep)"/>
+          <text x="252" y="86" font-size="10.5" font-weight="800" fill="var(--label)">📊 Chốt lịch họp tuần này?</text>
+          <rect x="252" y="95" width="224" height="22" rx="7" fill="rgba(0,104,255,0.12)" stroke="#0068FF" stroke-width="1"/>
+          <text x="260" y="109" font-size="9.5" font-weight="700" fill="var(--label)">✓ Thứ 4 · 14:30 (6 phiếu)</text>
+          <rect x="252" y="122" width="224" height="22" rx="7" fill="var(--card2)"/>
+          <text x="260" y="136" font-size="9.5" fill="var(--label2)">Thứ 5 · 10:00 (2 phiếu)</text>
 
-          <!-- Uncropped Portrait Photo + Anti-Recall Badge -->
-          <rect x="550" y="72" width="124" height="148" rx="14" fill="rgba(0,136,255,0.14)" stroke="#0088FF" stroke-width="1.4"/>
-          <circle cx="586" cy="112" r="14" fill="#0088FF" fill-opacity="0.45"/>
-          <path d="M562 198 L592 148 L618 176 L640 156 L662 198 Z" fill="#0088FF" fill-opacity="0.38"/>
-          <rect x="560" y="82" width="76" height="19" rx="9.5" fill="rgba(52,199,89,0.92)"/>
-          <text x="598" y="95" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Đúng tỷ lệ</text>
+          <!-- Auto-Translated Bubble -->
+          <rect x="240" y="168" width="248" height="62" rx="13" fill="var(--card)" stroke="var(--sep)"/>
+          <text x="252" y="185" font-size="10" font-weight="700" fill="var(--label)">“Please confirm final key visual today.”</text>
+          <line x1="252" y1="194" x2="476" y2="194" stroke="var(--sep)"/>
+          <text x="252" y="210" font-size="10" font-weight="700" fill="#0068FF">🌐 Dịch tự động: “Vui lòng chốt KV hôm nay.”</text>
 
-          <!-- Anti-Recall Orange Pill -->
-          <rect x="262" y="164" width="268" height="56" rx="15" fill="rgba(255,141,40,0.11)" stroke="rgba(255,141,40,0.45)"/>
-          <text x="276" y="184" font-size="11" font-weight="800" fill="#FF8D28">🛡 Tin đã thu hồi — Đã giữ lại:</text>
-          <text x="276" y="204" font-size="11.5" fill="var(--label)">“Báo giá chốt lại 450tr trọn gói nhé!”</text>
+          <!-- Composer Bar -->
+          <rect x="236" y="252" width="256" height="48" rx="12" fill="var(--card)" stroke="var(--sep)"/>
+          <text x="248" y="270" font-size="9.5" font-weight="700" fill="#0068FF">/ Mẫu kèm ảnh · 🛍 Sản phẩm · 🪟 Pop-out</text>
+          <text x="248" y="288" font-size="10.5" fill="var(--label3)">Nhập tin nhắn 120Hz...</text>
 
-          <!-- Edge-to-Edge Composer Bar -->
-          <rect x="258" y="246" width="420" height="52" rx="14" fill="var(--card)" stroke="var(--sep)" stroke-width="1.4"/>
-          <text x="274" y="266" font-size="11" font-weight="700" fill="#0088FF">✦ AI Viết lại   ·   / Mẫu nhanh   ·   ◷ Hẹn giờ   ·   ☁ Drive</text>
-          <text x="274" y="286" font-size="11.5" fill="var(--label3)">Nhập tin nhắn 120fps...</text>
+          <!-- Embedded Right AI Panel synced to left chat -->
+          <line x1="502" y1="14" x2="502" y2="314" stroke="var(--sep)" stroke-width="1.5"/>
+          <rect x="512" y="24" width="68" height="20" rx="10" fill="rgba(228,2,45,0.12)"/>
+          <text x="546" y="37.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#E4022D">✦ Trợ lý AI</text>
+          <rect x="585" y="24" width="52" height="20" rx="10" fill="var(--card2)"/>
+          <text x="611" y="37.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--label2)">Gemini</text>
+          <rect x="641" y="24" width="46" height="20" rx="10" fill="var(--card2)"/>
+          <text x="664" y="37.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--label2)">Claude</text>
+
+          <rect x="512" y="66" width="174" height="32" rx="10" fill="rgba(22,163,74,0.12)"/>
+          <text x="522" y="80" font-size="9.5" font-weight="800" fill="#16A34A">● Đang đọc: Team Campaign</text>
+          <text x="522" y="92" font-size="8.5" fill="var(--label2)">Gemini 4 Hydrogen · Full tháng</text>
+
+          <rect x="512" y="106" width="174" height="136" rx="12" fill="var(--card2)" stroke="var(--sep)"/>
+          <text x="522" y="124" font-size="9.5" font-weight="800" fill="var(--label)">Tổng hợp cả tháng (01–30/11)</text>
+          <text x="522" y="142" font-size="9" fill="var(--label2)">✓ Đã kéo 320 tin từ máy chủ</text>
+          <text x="522" y="158" font-size="9" fill="var(--label2)">• 02/11: Chốt idea &amp; kịch bản</text>
+          <text x="522" y="174" font-size="9" fill="var(--label2)">• 15/11: Review bản cắt R2</text>
+          <text x="522" y="190" font-size="9" fill="var(--label2)">• 28/11: Duyệt master final</text>
+          <rect x="522" y="206" width="84" height="22" rx="11" fill="#0068FF"/>
+          <text x="564" y="220.5" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">Đẩy vào ô chat</text>
+
+          <rect x="512" y="252" width="174" height="48" rx="12" fill="var(--card2)" stroke="var(--sep)"/>
+          <text x="522" y="272" font-size="9.5" fill="var(--label3)">Hỏi Gemini 4 / Claude...</text>
+          <text x="522" y="289" font-size="8.5" font-weight="700" fill="#0068FF">Đọc chat này · Đẩy chat ▾</text>
 
           <!-- Connection Beam Mac -> iPhone -->
-          <path d="M694 164 C724 164, 728 164, 756 164" fill="none" stroke="#34C759" stroke-width="3" stroke-dasharray="6 4"/>
-          <circle cx="725" cy="164" r="14" fill="#34C759"/>
-          <text x="725" y="168" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">⇄</text>
+          <path d="M698 164 C726 164, 730 164, 756 164" fill="none" stroke="#16A34A" stroke-width="3" stroke-dasharray="6 4"/>
+          <circle cx="727" cy="164" r="14" fill="#16A34A"/>
+          <text x="727" y="168" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">⇄</text>
 
-          <!-- Floating iPhone Frame (iOS 27 Liquid Glass) -->
-          <rect x="760" y="26" width="176" height="286" rx="30" fill="var(--card)" stroke="var(--label)" stroke-opacity="0.22" stroke-width="2.5"/>
-          <rect x="822" y="36" width="52" height="10" rx="5" fill="var(--label)" fill-opacity="0.18"/>
-          <!-- Red Zola Header inside iPhone -->
-          <rect x="776" y="58" width="24" height="24" rx="7" fill="#E4022D"/>
-          <path d="M782 65 H794 L782 75 H794" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="807" y="75" font-size="14" font-weight="800" fill="var(--label)">Zola</text>
-          <rect x="862" y="60" width="58" height="20" rx="10" fill="rgba(52,199,89,0.16)"/>
-          <text x="891" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#34C759">4G/5G</text>
+          <!-- Floating iPhone Frame -->
+          <rect x="760" y="24" width="178" height="288" rx="30" fill="var(--card)" stroke="var(--label)" stroke-opacity="0.20" stroke-width="2.5"/>
+          <rect x="822" y="34" width="52" height="10" rx="5" fill="var(--label)" fill-opacity="0.18"/>
+          <rect x="776" y="56" width="24" height="24" rx="7" fill="#E4022D"/>
+          <path d="M782 63 H794 L782 73 H794" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="807" y="73" font-size="14" font-weight="800" fill="var(--label)">Zola</text>
+          <rect x="862" y="58" width="58" height="20" rx="10" fill="rgba(22,163,74,0.15)"/>
+          <text x="891" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#16A34A">4G/5G</text>
 
-          <!-- Mini rows inside iPhone -->
-          <rect x="774" y="94" width="148" height="40" rx="12" fill="var(--card2)"/>
-          <circle cx="792" cy="114" r="10" fill="#0088FF"/>
-          <rect x="809" y="106" width="66" height="7" rx="3.5" fill="var(--label)" fill-opacity="0.65"/>
-          <rect x="809" y="118" width="96" height="6" rx="3" fill="var(--label2)" fill-opacity="0.35"/>
+          <rect x="774" y="92" width="150" height="40" rx="12" fill="var(--card2)"/>
+          <circle cx="792" cy="112" r="10" fill="#0068FF"/>
+          <rect x="809" y="104" width="66" height="7" rx="3.5" fill="var(--label)" fill-opacity="0.65"/>
+          <rect x="809" y="116" width="96" height="6" rx="3" fill="var(--label2)" fill-opacity="0.35"/>
 
-          <rect x="774" y="142" width="148" height="40" rx="12" fill="var(--card2)"/>
-          <circle cx="792" cy="162" r="10" fill="#E4022D"/>
-          <rect x="809" y="154" width="74" height="7" rx="3.5" fill="var(--label)" fill-opacity="0.65"/>
-          <rect x="809" y="166" width="84" height="6" rx="3" fill="var(--label2)" fill-opacity="0.35"/>
+          <rect x="774" y="140" width="150" height="40" rx="12" fill="var(--card2)"/>
+          <circle cx="792" cy="160" r="10" fill="#E4022D"/>
+          <rect x="809" y="152" width="74" height="7" rx="3.5" fill="var(--label)" fill-opacity="0.65"/>
+          <rect x="809" y="164" width="84" height="6" rx="3" fill="var(--label2)" fill-opacity="0.35"/>
 
-          <rect x="774" y="190" width="148" height="40" rx="12" fill="var(--card2)"/>
-          <circle cx="792" cy="210" r="10" fill="#34C759"/>
-          <rect x="809" y="202" width="60" height="7" rx="3.5" fill="var(--label)" fill-opacity="0.65"/>
-          <rect x="809" y="214" width="92" height="6" rx="3" fill="var(--label2)" fill-opacity="0.35"/>
+          <rect x="774" y="188" width="150" height="40" rx="12" fill="var(--card2)"/>
+          <circle cx="792" cy="208" r="10" fill="#16A34A"/>
+          <rect x="809" y="200" width="60" height="7" rx="3.5" fill="var(--label)" fill-opacity="0.65"/>
+          <rect x="809" y="212" width="92" height="6" rx="3" fill="var(--label2)" fill-opacity="0.35"/>
 
-          <!-- Floating Apple-Files Capsule Tabbar -->
-          <rect x="776" y="256" width="144" height="36" rx="18" fill="var(--card2)" stroke="var(--sep)" stroke-width="1.2"/>
-          <rect x="782" y="261" width="36" height="26" rx="13" fill="rgba(0,136,255,0.16)"/>
-          <circle cx="800" cy="274" r="5" fill="#0088FF"/>
+          <rect x="776" y="256" width="146" height="36" rx="18" fill="var(--card2)" stroke="var(--sep)" stroke-width="1.2"/>
+          <rect x="782" y="261" width="36" height="26" rx="13" fill="rgba(0,104,255,0.16)"/>
+          <circle cx="800" cy="274" r="5" fill="#0068FF"/>
           <circle cx="834" cy="274" r="4.5" fill="var(--label3)"/>
           <circle cx="868" cy="274" r="4.5" fill="var(--label3)"/>
           <circle cx="900" cy="274" r="4.5" fill="var(--label3)"/>
@@ -541,164 +684,359 @@
       </div>
     </section>
 
-    <!-- REAL USAGE DEMO SCREENSHOTS GALLERY (macOS + iPhone + iPad) -->
-    <section class="gallery-card" id="demo-thuc-te">
-      <div class="sec-title" style="margin-bottom:0;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <img src="demos/zola_icon_red.png" alt="Zola Icon Đỏ" width="38" height="38" style="border-radius:10px;display:block;flex-shrink:0;" />
-          <div>
-            <h2 style="margin:0;">Ảnh chụp sử dụng thực tế</h2>
-            <div style="font-size:12px;color:var(--label2);font-weight:600;">Bấm vào bất kỳ hình nào để phóng to toàn màn hình (ESC để đóng)</div>
-          </div>
-        </div>
-        <div class="g-tabs" id="galleryTabs">
-          <button class="gtab active" data-dev="all">Tất cả (6)</button>
-          <button class="gtab" data-dev="mac">macOS Native</button>
-          <button class="gtab" data-dev="ios">iPhone &amp; iPad</button>
-        </div>
-      </div>
-
-      <!-- Row 1: macOS Native Real Screenshots -->
-      <div class="demo-grid-mac" data-group="mac">
-        <div class="shot-card" onclick="openLb(0)">
-          <div class="shot-frame"><img src="demos/demo_mac_chat.jpg" alt="Zola macOS Chat — Ảnh dọc không crop, thoại, ẩn danh" loading="lazy" /></div>
-          <div class="shot-cap"><b>Chat macOS · Ảnh đúng tỷ lệ</b><span class="shot-tag">macOS</span></div>
-        </div>
-        <div class="shot-card" onclick="openLb(1)">
-          <div class="shot-frame"><img src="demos/demo_mac_settings.jpg" alt="Zola macOS Cài đặt 4 hãng AI trực tiếp" loading="lazy" /></div>
-          <div class="shot-cap"><b>Cài đặt 4 hãng AI &amp; Mod</b><span class="shot-tag green">AI 0.91s</span></div>
-        </div>
-        <div class="shot-card" onclick="openLb(2)">
-          <div class="shot-frame"><img src="demos/demo_mac_tools.jpg" alt="Zola macOS Công cụ & Radar chờ trả lời" loading="lazy" /></div>
-          <div class="shot-cap"><b>Công cụ Zola &amp; Radar rep</b><span class="shot-tag">macOS</span></div>
-        </div>
-      </div>
-
-      <!-- Row 2: iPhone & iPad Live Web App Screenshots -->
-      <div class="demo-grid-ios" data-group="ios">
-        <div class="shot-card" onclick="openLb(3)">
-          <div class="shot-frame phone-frame"><img src="demos/demo_iphone_chat.jpg" alt="Zola iPhone — Chép thoại 1 chạm & Chống thu hồi" loading="lazy" /></div>
-          <div class="shot-cap"><b>iPhone · Chép thoại &amp; Thu hồi</b><span class="shot-tag red">iOS 27</span></div>
-        </div>
-        <div class="shot-card" onclick="openLb(4)">
-          <div class="shot-frame phone-frame"><img src="demos/demo_iphone_dark.jpg" alt="Zola iPhone Chế độ Tối Navy — 4 AI & Zola Mod" loading="lazy" /></div>
-          <div class="shot-cap"><b>iPhone Dark · 4 AI &amp; Mod</b><span class="shot-tag green">Tối Navy</span></div>
-        </div>
-        <div class="shot-card" onclick="openLb(5)">
-          <div class="shot-frame" style="margin:auto 0;"><img src="demos/demo_ipad_split.jpg" alt="Zola iPad Split-View 2 cột kéo giãn" loading="lazy" /></div>
-          <div class="shot-cap"><b>iPad · Chia 2 cột kéo giãn</b><span class="shot-tag red">iPadOS</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VISUAL ICON COMPARISON GRID (SCAN IN 2 SECONDS!) -->
-    <section class="matrix-card">
+    <!-- VISUAL ICON COMPARISON GRID (16 FULL CAPABILITIES!) -->
+    <section class="matrix-card" id="so-sanh">
       <div class="sec-title">
-        <h2>So sánh nhanh bằng biểu tượng</h2>
+        <h2>So sánh nhanh 16 tính năng cốt lõi</h2>
         <div class="legend">
           <span style="color:var(--red);">✕ Zalo gốc</span>
-          <span style="color:var(--green);">✓ Zola 7.5</span>
+          <span style="color:var(--green);">✓ Zola 8.0</span>
         </div>
       </div>
 
       <div class="mgrid">
         <div class="mrow">
           <div class="mfeat">
-            <div class="mico" style="background:rgba(0,136,255,.14);color:var(--blue);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></div>
-            <span class="mname">Chép thoại ra chữ trên PC</span>
+            <div class="mico" style="background:rgba(99,102,241,.14);color:var(--indigo);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg></div>
+            <span class="mname">Gemini 4 Hydrogen · Claude · ChatGPT · Local</span>
+          </div>
+          <div class="mvs"><span class="tag-no">✕ Không có</span><span class="tag-yes">✓ Đọc nguyên tháng</span></div>
+        </div>
+
+        <div class="mrow">
+          <div class="mfeat">
+            <div class="mico" style="background:rgba(0,104,255,.14);color:var(--blue);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg></div>
+            <span class="mname">Tab Gemini Web &amp; Claude Web nhúng + Đẩy chat</span>
+          </div>
+          <div class="mvs"><span class="tag-no">✕ Copy thủ công</span><span class="tag-yes">✓ 1 chạm theo ngày</span></div>
+        </div>
+
+        <div class="mrow">
+          <div class="mfeat">
+            <div class="mico" style="background:rgba(22,163,74,.14);color:var(--green);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+            <span class="mname">Thẻ Bình chọn nhóm tương tác (Poll Card)</span>
+          </div>
+          <div class="mvs"><span class="tag-no">✕ Mở popup</span><span class="tag-yes">✓ Vote &amp; thêm ý</span></div>
+        </div>
+
+        <div class="mrow">
+          <div class="mfeat">
+            <div class="mico" style="background:rgba(249,115,22,.14);color:var(--orange);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="10" height="10" rx="2"/><rect x="11" y="11" width="10" height="10" rx="2"/></svg></div>
+            <span class="mname">Tách nhiều cửa sổ chat Pop-out &amp; Ghim nổi</span>
+          </div>
+          <div class="mvs"><span class="tag-no">✕ 1 cửa sổ</span><span class="tag-yes">✓ Đa cửa sổ nổi</span></div>
+        </div>
+
+        <div class="mrow">
+          <div class="mfeat">
+            <div class="mico" style="background:rgba(0,104,255,.14);color:var(--blue);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <span class="mname">Dịch tự động từng hội thoại (zCloud 5 ngôn ngữ)</span>
+          </div>
+          <div class="mvs"><span class="tag-no">✕ Dịch từng tin</span><span class="tag-yes">✓ Tự dịch Live</span></div>
+        </div>
+
+        <div class="mrow">
+          <div class="mfeat">
+            <div class="mico" style="background:rgba(228,2,45,.12);color:var(--brand);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+            <span class="mname">Broadcast Pro (Lọc nhãn · 50 người · Kèm ảnh)</span>
+          </div>
+          <div class="mvs"><span class="tag-no">✕ Gói trả phí</span><span class="tag-yes">✓ Miễn phí sẵn</span></div>
+        </div>
+
+        <div class="mrow">
+          <div class="mfeat">
+            <div class="mico" style="background:rgba(22,163,74,.14);color:var(--green);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div>
+            <span class="mname">Business Kit: Danh mục SP · Danh thiếp QR · Chào khách</span>
+          </div>
+          <div class="mvs"><span class="tag-no">✕ zBusiness Pro</span><span class="tag-yes">✓ Gửi 1 chạm</span></div>
+        </div>
+
+        <div class="mrow">
+          <div class="mfeat">
+            <div class="mico" style="background:rgba(99,102,241,.14);color:var(--indigo);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div>
+            <span class="mname">Hình nền chat zStyle (6 Preset + Ảnh riêng)</span>
+          </div>
+          <div class="mvs"><span class="tag-no">✕ Gói zStyle</span><span class="tag-yes">✓ Từng hội thoại</span></div>
+        </div>
+
+        <div class="mrow">
+          <div class="mfeat">
+            <div class="mico" style="background:rgba(0,104,255,.14);color:var(--blue);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></div>
+            <span class="mname">Chép tin nhắn thoại ra chữ trên PC &amp; Mobile</span>
           </div>
           <div class="mvs"><span class="tag-no">✕ Không có</span><span class="tag-yes">✓ 2.05s</span></div>
         </div>
 
         <div class="mrow">
           <div class="mfeat">
-            <div class="mico" style="background:rgba(255,141,40,.15);color:var(--orange);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></div>
-            <span class="mname">Giữ tin &amp; ảnh bị thu hồi</span>
+            <div class="mico" style="background:rgba(249,115,22,.14);color:var(--orange);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></div>
+            <span class="mname">Giữ tin &amp; ảnh bị thu hồi (kể cả nhóm chạy nền)</span>
           </div>
           <div class="mvs"><span class="tag-no">✕ Mất sạch</span><span class="tag-yes">✓ Xem lại 100%</span></div>
         </div>
 
         <div class="mrow">
           <div class="mfeat">
-            <div class="mico" style="background:rgba(228,2,45,.13);color:var(--brand);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
-            <span class="mname">Chạy thêm iPhone &amp; iPad</span>
+            <div class="mico" style="background:rgba(228,2,45,.12);color:var(--brand);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+            <span class="mname">Chạy song song iPhone &amp; iPad qua Web App</span>
           </div>
-          <div class="mvs"><span class="tag-no">✕ Bị văng</span><span class="tag-yes">✓ 0 mất phiên</span></div>
+          <div class="mvs"><span class="tag-no">✕ Bị đăng xuất</span><span class="tag-yes">✓ 0 mất phiên</span></div>
         </div>
 
         <div class="mrow">
           <div class="mfeat">
-            <div class="mico" style="background:rgba(97,85,245,.14);color:var(--indigo);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg></div>
-            <span class="mname">4 Hãng AI + AI Viết lại</span>
+            <div class="mico" style="background:rgba(22,163,74,.14);color:var(--green);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <span class="mname">Màu chuẩn Zalo PC · 120Hz · Avatar ghép 4</span>
           </div>
-          <div class="mvs"><span class="tag-no">✕ Không có</span><span class="tag-yes">✓ 0.91s</span></div>
+          <div class="mvs"><span class="tag-no">Electron nặng</span><span class="tag-yes">✓ Native 140MB</span></div>
         </div>
 
         <div class="mrow">
           <div class="mfeat">
-            <div class="mico" style="background:rgba(0,136,255,.14);color:var(--blue);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
-            <span class="mname">Ảnh/Video gốc + ESC tắt</span>
+            <div class="mico" style="background:rgba(249,115,22,.14);color:var(--orange);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+            <span class="mname">Tab lọc Người lạ riêng &amp; Cảnh báo khách mới</span>
           </div>
-          <div class="mvs"><span class="tag-no">✕ Bị crop</span><span class="tag-yes">✓ Đúng tỷ lệ</span></div>
+          <div class="mvs"><span class="tag-no">✕ Dễ trôi tin</span><span class="tag-yes">✓ Lọc 1 chạm</span></div>
         </div>
 
         <div class="mrow">
           <div class="mfeat">
-            <div class="mico" style="background:rgba(52,199,89,.15);color:var(--green);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-            <span class="mname">Kho Tài liệu theo nhóm</span>
+            <div class="mico" style="background:rgba(0,104,255,.14);color:var(--blue);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+            <span class="mname">Ảnh/Video đúng tỷ lệ gốc + ESC tắt nhanh</span>
           </div>
-          <div class="mvs"><span class="tag-no">✕ Rời rạc</span><span class="tag-yes">✓ Tách Video</span></div>
+          <div class="mvs"><span class="tag-no">✕ Bị crop vuông</span><span class="tag-yes">✓ Nguyên khung</span></div>
         </div>
 
         <div class="mrow">
           <div class="mfeat">
-            <div class="mico" style="background:rgba(97,85,245,.14);color:var(--indigo);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="18 8 22 12 18 16"/><polyline points="6 8 2 12 6 16"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div>
-            <span class="mname">Kéo giãn mọi cột giao diện</span>
-          </div>
-          <div class="mvs"><span class="tag-no">✕ Cố định</span><span class="tag-yes">✓ Tự do ↔</span></div>
-        </div>
-
-        <div class="mrow">
-          <div class="mfeat">
-            <div class="mico" style="background:rgba(52,199,89,.15);color:var(--green);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg></div>
-            <span class="mname">Ẩn Đã xem · Che mờ · Chặn Ads</span>
+            <div class="mico" style="background:rgba(22,163,74,.14);color:var(--green);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg></div>
+            <span class="mname">Ẩn Đã xem · Che mờ ⌘⇧P · Chặn Ads</span>
           </div>
           <div class="mvs"><span class="tag-no">✕ Lộ &amp; Ads</span><span class="tag-yes">✓ Toàn diện</span></div>
         </div>
 
         <div class="mrow">
           <div class="mfeat">
-            <div class="mico" style="background:rgba(203,48,224,.14);color:#CB30E0;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-            <span class="mname">Hẹn giờ · Mẫu / · React 50x</span>
+            <div class="mico" style="background:rgba(203,48,224,.14);color:#CB30E0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+            <span class="mname">Kho Tài liệu · Dọn rác zCloud · Drive GB · React 50x</span>
           </div>
-          <div class="mvs"><span class="tag-no">✕ 6 icon cứng</span><span class="tag-yes">✓ Full Hub</span></div>
-        </div>
-
-        <div class="mrow">
-          <div class="mfeat">
-            <div class="mico" style="background:rgba(255,141,40,.15);color:var(--orange);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
-            <span class="mname">File nặng Drive · Backup 1 file</span>
-          </div>
-          <div class="mvs"><span class="tag-no">✕ Hết hạn</span><span class="tag-yes">✓ Vĩnh viễn</span></div>
+          <div class="mvs"><span class="tag-no">✕ Hết hạn file</span><span class="tag-yes">✓ Vĩnh viễn &amp; sạch</span></div>
         </div>
       </div>
     </section>
 
-    <!-- 8 VISUAL INTERACTIVE BENTO TILES ("SHOW, DON'T TELL") -->
+    <!-- INTERACTIVE BENTO SHOWCASE -->
     <section class="bento">
 
-      <!-- TILE 1 (WIDE): VOICE TRANSCRIPT SPLIT -->
+      <!-- TILE 1 (WIDE): AI AGENT + GEMINI 4 HYDROGEN + CONTEXT SYNC -->
+      <article class="tile wide" id="ai-agent">
+        <div class="tile-hdr">
+          <div class="tile-title">
+            <div class="tile-ico" style="background:rgba(99,102,241,.14);color:var(--indigo);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg></div>
+            <h3>Trợ lý AI 4 Hãng · Tự kéo lịch sử nguyên tháng &amp; Đồng bộ ngữ cảnh</h3>
+          </div>
+          <span class="try-badge new">Mới ở 8.0 · Gemini 4 Hydrogen</span>
+        </div>
+
+        <div class="ai-cards">
+          <button class="ai-tile active" onclick="pickAiTile(this)">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="width:36px;height:36px;border-radius:11px;background:rgba(26,115,232,.14);color:#1A73E8;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;">✦</div>
+              <span class="tnum" style="font-size:12.5px;font-weight:900;color:var(--green);">Mới nhất</span>
+            </div>
+            <div><b>Gemini 4 Hydrogen</b><div style="font-size:11.5px;color:var(--label2);">Thinking Low · Fallback tự động</div></div>
+            <div class="ai-bar-bg"><div class="ai-bar-fg" style="width:98%;background:var(--green);"></div></div>
+          </button>
+
+          <button class="ai-tile" onclick="pickAiTile(this)">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="width:36px;height:36px;border-radius:11px;background:rgba(217,119,87,.15);color:#D97757;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;">✳</div>
+              <span class="tnum" style="font-size:12.5px;font-weight:900;color:var(--claude);">Agent 19 tool</span>
+            </div>
+            <div><b>Claude Pro / API</b><div style="font-size:11.5px;color:var(--label2);">Tổng hợp sâu &amp; soạn nháp</div></div>
+            <div class="ai-bar-bg"><div class="ai-bar-fg" style="width:90%;background:#D97757;"></div></div>
+          </button>
+
+          <button class="ai-tile" onclick="pickAiTile(this)">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="width:36px;height:36px;border-radius:11px;background:rgba(16,163,127,.15);color:#10A37F;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;">⬡</div>
+              <span class="tnum" style="font-size:12.5px;font-weight:900;color:#10A37F;">Codex / API</span>
+            </div>
+            <div><b>ChatGPT</b><div style="font-size:11.5px;color:var(--label2);">Hỗ trợ CLI &amp; API Key</div></div>
+            <div class="ai-bar-bg"><div class="ai-bar-fg" style="width:76%;background:#10A37F;"></div></div>
+          </button>
+
+          <button class="ai-tile" onclick="pickAiTile(this)">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="width:36px;height:36px;border-radius:11px;background:rgba(99,102,241,.15);color:var(--indigo);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;">⌘</div>
+              <span style="font-size:12px;font-weight:900;color:var(--indigo);">Offline</span>
+            </div>
+            <div><b>Gemma 4 Mac</b><div style="font-size:11.5px;color:var(--label2);">Chạy cục bộ Ollama</div></div>
+            <div class="ai-bar-bg"><div class="ai-bar-fg" style="width:86%;background:var(--indigo);"></div></div>
+          </button>
+        </div>
+
+        <!-- Live Context Sync Bar Demo -->
+        <div class="ai-ctx-bar">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <div class="collage-av" style="width:34px;height:34px;">
+              <i style="background:#0068FF;">Q</i><i style="background:#16A34A;">M</i>
+              <i style="background:#F97316;">S</i><i style="background:#E4022D;">T</i>
+            </div>
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:800;" id="aiModeTitle">Trợ lý AI · Đang đọc nhóm: Team Campaign (7 TV)</div>
+              <div style="font-size:11.5px;color:var(--label2);" id="aiModeDesc">Tự kéo tới 2.000 tin từ máy chủ Zalo (không bị cắt đầu tháng) · Nhớ riêng theo từng cuộc thoại · Nút Đẩy vào ô chat.</div>
+            </div>
+          </div>
+          <div class="ai-tabs">
+            <button class="ai-tab active" onclick="switchAiMode('agent', this)">Trợ lý AI</button>
+            <button class="ai-tab" onclick="switchAiMode('gemini', this)">Gemini Web</button>
+            <button class="ai-tab" onclick="switchAiMode('claude', this)">Claude Web</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- TILE 2 (WIDE): FULL zBUSINESS PRO + zCLOUD + zSTYLE SUITE -->
+      <article class="tile wide" id="zbusiness-pro">
+        <div class="tile-hdr">
+          <div class="tile-title">
+            <div class="tile-ico" style="background:rgba(228,2,45,.12);color:var(--brand);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+            <h3>Trọn bộ zBusiness Pro · zCloud · zStyle tích hợp sẵn (0đ/tháng)</h3>
+          </div>
+          <span class="try-badge new">Bấm thử Hình nền zStyle bên dưới</span>
+        </div>
+
+        <div class="pro-grid">
+          <div class="pro-box">
+            <div class="pro-box-top"><b>Phát sóng Broadcast Pro</b><span class="pro-tag">zBusiness</span></div>
+            <p>Lọc danh sách theo Nhãn phân loại, chọn nhanh tới 50 người nhận dạng chip, gửi kèm ảnh hàng loạt không cần mở từng chat.</p>
+          </div>
+          <div class="pro-box">
+            <div class="pro-box-top"><b>Tự trả lời theo lịch &amp; Mẫu `/`</b><span class="pro-tag">zBusiness</span></div>
+            <p>Cài khung giờ tự trả lời (trong/ngoài giờ làm), lọc riêng Khách lạ hoặc Bạn bè; gõ <b>/</b> chèn tin mẫu kèm ảnh tức thì.</p>
+          </div>
+          <div class="pro-box">
+            <div class="pro-box-top"><b>Business Kit &amp; Danh mục SP</b><span class="pro-tag green">Bán hàng</span></div>
+            <p>Lưu Danh mục sản phẩm (tên, giá, mô tả, ảnh) gửi vào chat 1 chạm, Danh thiếp <b>zalo.me</b> QR cá nhân và Tin chào khách lạ tự động.</p>
+          </div>
+          <div class="pro-box">
+            <div class="pro-box-top"><b>Dịch tự động Live 5 ngôn ngữ</b><span class="pro-tag indigo">zCloud</span></div>
+            <p>Bật dịch riêng cho từng cuộc trò chuyện (Anh · Trung · Nhật · Hàn · Việt) — hiện bản dịch ngay dưới từng bong bóng chat.</p>
+          </div>
+          <div class="pro-box">
+            <div class="pro-box-top"><b>Lọc Người lạ &amp; Cảnh báo</b><span class="pro-tag orange">Chống trôi</span></div>
+            <p>Tách riêng tab <b>Người lạ</b> ngay đầu danh sách chat kèm cảnh báo hội thoại mới từ khách chưa kết bạn.</p>
+          </div>
+          <div class="pro-box">
+            <div class="pro-box-top"><b>Dọn bộ nhớ đệm zCloud</b><span class="pro-tag green">Tối ưu SSD</span></div>
+            <p>Đo dung lượng thực tế cache ảnh/tệp cũ và giải phóng 1 chạm — giữ nguyên 100% lịch sử tin nhắn và phiên đăng nhập.</p>
+          </div>
+        </div>
+
+        <!-- Interactive zStyle Chat Wallpaper Preview -->
+        <div class="wp-stage" id="wpStage">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <b style="font-size:12.5px;" id="wpLabel">🎨 Thử Hình nền zStyle (Lưu riêng từng cuộc thoại + Hỗ trợ ảnh từ máy):</b>
+            <div class="wp-chips">
+              <button class="wp-chip active" onclick="setWp('default', this)">Zalo PC chuẩn</button>
+              <button class="wp-chip" onclick="setWp('aurora', this)">Aurora</button>
+              <button class="wp-chip" onclick="setWp('ocean', this)">Ocean</button>
+              <button class="wp-chip" onclick="setWp('sunset', this)">Sunset</button>
+              <button class="wp-chip" onclick="setWp('sage', this)">Sage</button>
+              <button class="wp-chip" onclick="setWp('rose', this)">Rose</button>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div class="ui-bubble" style="max-width:340px;font-size:12.5px;">
+              <b>Khách hàng:</b> Gửi giúp mình báo giá gói Combo mới nhé!
+            </div>
+            <div class="ui-bubble" style="max-width:340px;font-size:12.5px;background:rgba(0,104,255,0.12);border-color:rgba(0,104,255,0.28);">
+              <b>Bạn:</b> Dạ mình gửi thẻ Sản phẩm + Danh thiếp QR ngay đây ạ ✨
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TILE 3: INTERACTIVE POLL CARD + POP-OUT MULTI-WINDOW -->
+      <article class="tile">
+        <div class="tile-hdr">
+          <div class="tile-title">
+            <div class="tile-ico" style="background:rgba(22,163,74,.14);color:var(--green);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+            <h3>Bình chọn trực tiếp &amp; Cửa sổ Pop-out</h3>
+          </div>
+          <span class="try-badge">Bấm chọn thử</span>
+        </div>
+
+        <div class="poll-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <b style="font-size:13px;">📊 Chốt lịch họp duyệt TVC tuần này?</b>
+            <span class="tnum" style="font-size:11px;color:var(--label2);font-weight:700;" id="pollTotal">9 phiếu</span>
+          </div>
+          <button class="poll-opt voted" id="po0" onclick="votePollDemo(0)">
+            <div class="poll-bar" id="pb0" style="width:67%;"></div>
+            <span>✓ Thứ Tư · 14:30</span>
+            <span class="tnum" id="pc0" style="color:var(--blue);font-weight:800;">6</span>
+          </button>
+          <button class="poll-opt" id="po1" onclick="votePollDemo(1)">
+            <div class="poll-bar" id="pb1" style="width:33%;"></div>
+            <span>Thứ Năm · 10:00</span>
+            <span class="tnum" id="pc1" style="color:var(--label2);font-weight:800;">3</span>
+          </button>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;font-size:11.5px;color:var(--label2);">
+            <span>+ Hỗ trợ thêm phương án mới ngay trong khung chat</span>
+            <span style="font-weight:800;color:var(--blue);">🪟 Pop-out nổi</span>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--label2);">
+          Tách bất kỳ hội thoại quan trọng nào thành <b>cửa sổ nổi độc lập (Always-on-Top)</b> để vừa họp/làm slide vừa trả lời song song.
+        </div>
+      </article>
+
+      <!-- TILE 4: OFFICIAL ZALO PC COLORS + 120HZ + 4-MEMBER COLLAGE AVATARS -->
+      <article class="tile">
+        <div class="tile-hdr">
+          <div class="tile-title">
+            <div class="tile-ico" style="background:rgba(0,104,255,.14);color:var(--blue);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3>Màu chuẩn Zalo PC · 120Hz · Avatar ghép 4</h3>
+          </div>
+          <span class="try-badge new">Mới ở 8.0</span>
+        </div>
+
+        <div style="background:var(--card2);border:1px solid var(--sep);border-radius:18px;padding:13px;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="collage-av">
+              <i style="background:#0068FF;">A</i><i style="background:#16A34A;">H</i>
+              <i style="background:#F97316;">T</i><i style="background:#E4022D;">N</i>
+            </div>
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:13px;font-weight:800;">Nhóm không đặt ảnh riêng → Tự ghép 4 thành viên</div>
+              <div style="font-size:11.5px;color:var(--label2);">Nạp đủ ảnh đại diện &amp; tên thật cả thành viên chưa kết bạn trong nhóm qua API RAM gốc.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:700;">
+            <span style="padding:4px 9px;border-radius:8px;background:#181A1D;color:#E2E8F0;">Rail #181A1D</span>
+            <span style="padding:4px 9px;border-radius:8px;background:#1D2128;color:#E2E8F0;">Nền #1D2128</span>
+            <span style="padding:4px 9px;border-radius:8px;background:#383E46;color:#E2E8F0;">Tin nhận #383E46</span>
+            <span style="padding:4px 9px;border-radius:8px;background:#244262;color:#E2E8F0;">Tin gửi #244262</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+          <span style="color:var(--blue);">⚡ Tối ưu cuộn 120Hz không giật</span>
+          <span style="color:var(--green);">✓ ~140 MB RAM siêu nhẹ</span>
+        </div>
+      </article>
+
+      <!-- TILE 5 (WIDE): VOICE TRANSCRIPT SPLIT -->
       <article class="tile wide">
         <div class="tile-hdr">
           <div class="tile-title">
-            <div class="tile-ico" style="background:rgba(0,136,255,.14);color:var(--blue);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></div>
+            <div class="tile-ico" style="background:rgba(0,104,255,.14);color:var(--blue);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></div>
             <h3>Chép tin nhắn thoại sang chữ 1 chạm</h3>
           </div>
           <span class="try-badge">Bấm thử nút Văn bản</span>
         </div>
 
         <div class="split-visual">
-          <!-- Zalo Gốc -->
           <div class="pane-bad">
             <span class="pane-lbl">✕ Zalo Desktop gốc</span>
             <div class="ui-bubble" style="opacity:.78;">
@@ -714,29 +1052,28 @@
             </div>
           </div>
 
-          <!-- Zola Interactive -->
           <div class="pane-good">
-            <span class="pane-lbl">✓ Zola 7.5 (Mac &amp; iPhone/iPad)</span>
+            <span class="pane-lbl">✓ Zola 8.0 (Mac &amp; iPhone/iPad)</span>
             <div class="ui-bubble">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <div style="width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20"/></svg>
                 </div>
                 <svg width="78" height="20" viewBox="0 0 78 20" class="wave">
-                  <rect x="2" y="6" width="3" height="8" rx="1.5" fill="#0088FF"/>
-                  <rect x="9" y="3" width="3" height="14" rx="1.5" fill="#0088FF"/>
-                  <rect x="16" y="1" width="3" height="18" rx="1.5" fill="#0088FF"/>
-                  <rect x="23" y="5" width="3" height="10" rx="1.5" fill="#0088FF"/>
-                  <rect x="30" y="2" width="3" height="16" rx="1.5" fill="#0088FF"/>
-                  <rect x="37" y="6" width="3" height="8" rx="1.5" fill="#0088FF"/>
-                  <rect x="44" y="3" width="3" height="14" rx="1.5" fill="#0088FF"/>
-                  <rect x="51" y="1" width="3" height="18" rx="1.5" fill="#0088FF"/>
-                  <rect x="58" y="4" width="3" height="12" rx="1.5" fill="#0088FF"/>
-                  <rect x="65" y="6" width="3" height="8" rx="1.5" fill="#0088FF"/>
-                  <rect x="72" y="4" width="3" height="12" rx="1.5" fill="#0088FF"/>
+                  <rect x="2" y="6" width="3" height="8" rx="1.5" fill="#0068FF"/>
+                  <rect x="9" y="3" width="3" height="14" rx="1.5" fill="#0068FF"/>
+                  <rect x="16" y="1" width="3" height="18" rx="1.5" fill="#0068FF"/>
+                  <rect x="23" y="5" width="3" height="10" rx="1.5" fill="#0068FF"/>
+                  <rect x="30" y="2" width="3" height="16" rx="1.5" fill="#0068FF"/>
+                  <rect x="37" y="6" width="3" height="8" rx="1.5" fill="#0068FF"/>
+                  <rect x="44" y="3" width="3" height="14" rx="1.5" fill="#0068FF"/>
+                  <rect x="51" y="1" width="3" height="18" rx="1.5" fill="#0068FF"/>
+                  <rect x="58" y="4" width="3" height="12" rx="1.5" fill="#0068FF"/>
+                  <rect x="65" y="6" width="3" height="8" rx="1.5" fill="#0068FF"/>
+                  <rect x="72" y="4" width="3" height="12" rx="1.5" fill="#0068FF"/>
                 </svg>
                 <span class="tnum" style="font-size:12px;font-weight:700;">53s</span>
-                <button class="btn-pill" id="vBtn" style="background:rgba(0,136,255,.15);color:var(--blue);" onclick="toggleVoice()">Ẩn chữ</button>
+                <button class="btn-pill" id="vBtn" style="background:rgba(0,104,255,.14);color:var(--blue);" onclick="toggleVoice()">Ẩn chữ</button>
               </div>
               <div id="vBox" style="margin-top:9px;padding-top:8px;border-top:1px solid var(--sep);font-size:12.5px;line-height:1.45;">
                 “Chiều mai <b>14h30</b> họp ở <b>VP Quận 1</b>, mang giúp anh bản báo giá &amp; hợp đồng nhé.”
@@ -749,11 +1086,11 @@
         </div>
       </article>
 
-      <!-- TILE 2: ANTI-RECALL -->
+      <!-- TILE 6: ANTI-RECALL -->
       <article class="tile">
         <div class="tile-hdr">
           <div class="tile-title">
-            <div class="tile-ico" style="background:rgba(255,141,40,.15);color:var(--orange);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></div>
+            <div class="tile-ico" style="background:rgba(249,115,22,.14);color:var(--orange);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></div>
             <h3>Chống thu hồi (Chữ + Ảnh)</h3>
           </div>
           <span class="try-badge">Bấm thử</span>
@@ -771,9 +1108,9 @@
             <div class="ui-bubble">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                 <span style="font-size:12px;font-style:italic;color:var(--label2);">Đã thu hồi</span>
-                <button class="btn-pill" id="recBtn" style="background:rgba(255,141,40,.16);color:var(--orange);height:24px;" onclick="toggleRecall()">Ẩn</button>
+                <button class="btn-pill" id="recBtn" style="background:rgba(249,115,22,.16);color:var(--orange);height:24px;" onclick="toggleRecall()">Ẩn</button>
               </div>
-              <div id="recBox" style="margin-top:7px;padding:7px 9px;border-radius:10px;background:rgba(255,141,40,.12);font-size:12px;font-weight:600;">
+              <div id="recBox" style="margin-top:7px;padding:7px 9px;border-radius:10px;background:rgba(249,115,22,.12);font-size:12px;font-weight:600;">
                 “Chốt giá cuối 450tr trọn gói!”
               </div>
             </div>
@@ -781,11 +1118,11 @@
         </div>
       </article>
 
-      <!-- TILE 3: UNCROP MEDIA + ESC -->
+      <!-- TILE 7: UNCROP MEDIA + ESC -->
       <article class="tile">
         <div class="tile-hdr">
           <div class="tile-title">
-            <div class="tile-ico" style="background:rgba(228,2,45,.13);color:var(--brand);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+            <div class="tile-ico" style="background:rgba(228,2,45,.12);color:var(--brand);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
             <h3>Ảnh/Video đúng tỷ lệ + ESC</h3>
           </div>
         </div>
@@ -794,19 +1131,19 @@
           <div class="pane-bad">
             <span class="pane-lbl">✕ Bị crop vuông</span>
             <svg viewBox="0 0 180 112" style="width:100%;height:auto;display:block;">
-              <rect x="28" y="8" width="124" height="96" rx="12" fill="var(--card)" stroke="#FF383C" stroke-dasharray="4 3" stroke-width="1.4"/>
-              <line x1="16" y1="22" x2="164" y2="22" stroke="#FF383C" stroke-width="1.2"/>
-              <line x1="16" y1="90" x2="164" y2="90" stroke="#FF383C" stroke-width="1.2"/>
-              <text x="90" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#FF383C">Mất góc &amp; chữ</text>
+              <rect x="28" y="8" width="124" height="96" rx="12" fill="var(--card)" stroke="#EF4444" stroke-dasharray="4 3" stroke-width="1.4"/>
+              <line x1="16" y1="22" x2="164" y2="22" stroke="#EF4444" stroke-width="1.2"/>
+              <line x1="16" y1="90" x2="164" y2="90" stroke="#EF4444" stroke-width="1.2"/>
+              <text x="90" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#EF4444">Mất góc &amp; chữ</text>
             </svg>
           </div>
           <div class="pane-good">
             <span class="pane-lbl">✓ Đúng khung gốc</span>
             <svg viewBox="0 0 180 112" style="width:100%;height:auto;display:block;">
-              <rect x="6" y="4" width="60" height="104" rx="10" fill="rgba(0,136,255,.16)" stroke="#0088FF" stroke-width="1.4"/>
-              <circle cx="24" cy="28" r="6" fill="#0088FF" fill-opacity=".6"/>
-              <path d="M12 86 L28 60 L40 74 L50 64 L60 86 Z" fill="#0088FF" fill-opacity=".45"/>
-              <rect x="76" y="4" width="98" height="62" rx="10" fill="#1A2134"/>
+              <rect x="6" y="4" width="60" height="104" rx="10" fill="rgba(0,104,255,.15)" stroke="#0068FF" stroke-width="1.4"/>
+              <circle cx="24" cy="28" r="6" fill="#0068FF" fill-opacity=".6"/>
+              <path d="M12 86 L28 60 L40 74 L50 64 L60 86 Z" fill="#0068FF" fill-opacity=".45"/>
+              <rect x="76" y="4" width="98" height="62" rx="10" fill="#262A31"/>
               <circle cx="125" cy="35" r="13" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="1.4"/>
               <polygon points="122,30 132,35 122,40" fill="#fff"/>
               <rect x="76" y="76" width="44" height="28" rx="7" fill="var(--card)" stroke="var(--sep)" stroke-width="1.5"/>
@@ -817,70 +1154,21 @@
         </div>
       </article>
 
-      <!-- TILE 4 (WIDE): 4 DIRECT AI BRANDS + SPEED BARS -->
-      <article class="tile wide">
-        <div class="tile-hdr">
-          <div class="tile-title">
-            <div class="tile-ico" style="background:rgba(97,85,245,.14);color:var(--indigo);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg></div>
-            <h3>4 Hãng AI trực tiếp (Zalo gốc ✕ Không có)</h3>
-          </div>
-          <span class="try-badge">Hỗ trợ cả CLI &amp; API Key</span>
-        </div>
-
-        <div class="ai-cards">
-          <div class="ai-tile active">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <div style="width:36px;height:36px;border-radius:11px;background:rgba(26,115,232,.14);color:#1A73E8;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;">✦</div>
-              <span class="tnum" style="font-size:13px;font-weight:900;color:var(--green);">0.91s</span>
-            </div>
-            <div><b>Gemini 3.5</b><div style="font-size:11.5px;color:var(--label2);">API Key · Nhanh nhất</div></div>
-            <div class="ai-bar-bg"><div class="ai-bar-fg" style="width:96%;background:var(--green);"></div></div>
-          </div>
-
-          <div class="ai-tile">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <div style="width:36px;height:36px;border-radius:11px;background:rgba(217,119,87,.15);color:#D97757;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;">✳</div>
-              <span class="tnum" style="font-size:13px;font-weight:900;color:var(--blue);">2.36s</span>
-            </div>
-            <div><b>Claude</b><div style="font-size:11.5px;color:var(--label2);">CLI Pro hoặc API Key</div></div>
-            <div class="ai-bar-bg"><div class="ai-bar-fg" style="width:78%;background:#D97757;"></div></div>
-          </div>
-
-          <div class="ai-tile">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <div style="width:36px;height:36px;border-radius:11px;background:rgba(16,163,127,.15);color:#10A37F;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;">⬡</div>
-              <span class="tnum" style="font-size:13px;font-weight:900;color:#10A37F;">5.92s</span>
-            </div>
-            <div><b>ChatGPT</b><div style="font-size:11.5px;color:var(--label2);">Codex CLI hoặc API</div></div>
-            <div class="ai-bar-bg"><div class="ai-bar-fg" style="width:62%;background:#10A37F;"></div></div>
-          </div>
-
-          <div class="ai-tile">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <div style="width:36px;height:36px;border-radius:11px;background:rgba(97,85,245,.15);color:var(--indigo);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;">⌘</div>
-              <span style="font-size:12px;font-weight:900;color:var(--indigo);">Offline</span>
-            </div>
-            <div><b>Gemma 4 Mac</b><div style="font-size:11.5px;color:var(--label2);">Chạy cục bộ Ollama</div></div>
-            <div class="ai-bar-bg"><div class="ai-bar-fg" style="width:88%;background:var(--indigo);"></div></div>
-          </div>
-        </div>
-      </article>
-
-      <!-- TILE 5: INTERACTIVE DRAGGABLE KHO TÀI LIỆU! -->
+      <!-- TILE 8: INTERACTIVE DRAGGABLE KHO TÀI LIỆU -->
       <article class="tile">
         <div class="tile-hdr">
           <div class="tile-title">
-            <div class="tile-ico" style="background:rgba(52,199,89,.15);color:var(--green);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-            <h3>Kho Tài liệu có logo &amp; Kéo giãn ↔</h3>
+            <div class="tile-ico" style="background:rgba(22,163,74,.14);color:var(--green);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <h3>Kho Tài liệu theo nhóm &amp; Kéo giãn ↔</h3>
           </div>
           <span class="try-badge">Kéo thanh giữa ↔</span>
         </div>
 
         <div class="drag-box" id="dragDemo">
           <div class="drag-left" id="dragLeft" style="width:48%;">
-            <div class="g-row on"><span class="g-av" style="background:rgba(255,255,255,.25);">M</span><span style="line-height:1.2;">Nhóm Dự án Q4 2026</span></div>
-            <div class="g-row"><span class="g-av" style="background:rgba(0,136,255,.16);color:var(--blue);">☁</span><span>Cloud của tôi</span></div>
-            <div class="g-row"><span class="g-av" style="background:rgba(52,199,89,.16);color:var(--green);">D</span><span>Google Drive</span></div>
+            <div class="g-row on"><span class="g-av" style="background:rgba(255,255,255,.25);">M</span><span style="line-height:1.2;">Nhóm Dự án Q4</span></div>
+            <div class="g-row"><span class="g-av" style="background:rgba(0,104,255,.16);color:var(--blue);">☁</span><span>Cloud của tôi</span></div>
+            <div class="g-row"><span class="g-av" style="background:rgba(22,163,74,.16);color:var(--green);">D</span><span>Google Drive</span></div>
           </div>
           <div class="drag-handle" id="dragHandle" title="Kéo qua lại để thử!"><i></i></div>
           <div class="drag-right">
@@ -898,11 +1186,11 @@
         </div>
       </article>
 
-      <!-- TILE 6: PRIVACY BLUR & STEALTH -->
+      <!-- TILE 9: PRIVACY BLUR & STEALTH -->
       <article class="tile">
         <div class="tile-hdr">
           <div class="tile-title">
-            <div class="tile-ico" style="background:rgba(52,199,89,.15);color:var(--green);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="tile-ico" style="background:rgba(22,163,74,.14);color:var(--green);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
             <h3>Ẩn danh, Che mờ ⌘⇧P &amp; Chặn Ads</h3>
           </div>
           <span class="try-badge">Gạt công tắc thử</span>
@@ -920,7 +1208,7 @@
             </div>
           </div>
           <div class="ui-bubble blur-tgt" id="blurBox" style="font-size:12.5px;">
-            <b>Anh Minh:</b> STK cọc <b>1903 8821 9920 11</b> — giữ kín giá nội bộ nhé!
+            <b>Anh Minh:</b> Chốt ngân sách nội bộ &amp; timeline bàn giao trước thứ Năm nhé!
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
@@ -929,11 +1217,11 @@
         </div>
       </article>
 
-      <!-- TILE 7: IPHONE / IPAD NO LOGOUT -->
+      <!-- TILE 10: IPHONE / IPAD NO LOGOUT -->
       <article class="tile">
         <div class="tile-hdr">
           <div class="tile-title">
-            <div class="tile-ico" style="background:rgba(228,2,45,.13);color:var(--brand);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+            <div class="tile-ico" style="background:rgba(228,2,45,.12);color:var(--brand);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
             <h3>iPhone &amp; iPad — 0 mất phiên Zalo</h3>
           </div>
         </div>
@@ -942,36 +1230,36 @@
           <div class="pane-bad">
             <span class="pane-lbl">✕ Zalo gốc</span>
             <svg viewBox="0 0 170 96" style="width:100%;height:auto;display:block;">
-              <rect x="46" y="6" width="78" height="84" rx="14" fill="var(--card)" stroke="#FF383C" stroke-width="1.5"/>
-              <circle cx="85" cy="36" r="13" fill="rgba(255,56,60,.15)"/>
-              <text x="85" y="41" text-anchor="middle" font-size="14" font-weight="900" fill="#FF383C">!</text>
-              <text x="85" y="66" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FF383C">Bị đăng xuất</text>
+              <rect x="46" y="6" width="78" height="84" rx="14" fill="var(--card)" stroke="#EF4444" stroke-width="1.5"/>
+              <circle cx="85" cy="36" r="13" fill="rgba(239,68,68,.15)"/>
+              <text x="85" y="41" text-anchor="middle" font-size="14" font-weight="900" fill="#EF4444">!</text>
+              <text x="85" y="66" text-anchor="middle" font-size="10.5" font-weight="800" fill="#EF4444">Bị đăng xuất</text>
               <text x="85" y="80" text-anchor="middle" font-size="9.5" fill="var(--label2)">Văng máy cũ</text>
             </svg>
           </div>
           <div class="pane-good">
             <span class="pane-lbl">✓ Zola Web App</span>
             <svg viewBox="0 0 170 96" style="width:100%;height:auto;display:block;">
-              <rect x="12" y="16" width="54" height="72" rx="11" fill="var(--card)" stroke="#34C759" stroke-width="1.5"/>
+              <rect x="12" y="16" width="54" height="72" rx="11" fill="var(--card)" stroke="#16A34A" stroke-width="1.5"/>
               <rect x="20" y="26" width="14" height="14" rx="4" fill="#E4022D"/>
               <text x="39" y="37" font-size="9.5" font-weight="800" fill="var(--label)">Zola</text>
               <rect x="20" y="48" width="38" height="7" rx="3.5" fill="var(--fill)"/>
               <rect x="20" y="60" width="30" height="7" rx="3.5" fill="var(--fill)"/>
               <rect x="78" y="14" width="84" height="32" rx="10" fill="var(--card)" stroke="var(--sep)"/>
-              <text x="88" y="34" font-size="10.5" font-weight="800" fill="#34C759">● 4G/5G PIN</text>
+              <text x="88" y="34" font-size="10.5" font-weight="800" fill="#16A34A">● 4G/5G PIN</text>
               <rect x="78" y="54" width="84" height="32" rx="10" fill="var(--card)" stroke="var(--sep)"/>
-              <text x="88" y="74" font-size="10.5" font-weight="800" fill="#0088FF">● 60fps iOS</text>
+              <text x="88" y="74" font-size="10.5" font-weight="800" fill="#0068FF">● 60fps iOS</text>
             </svg>
           </div>
         </div>
       </article>
 
-      <!-- TILE 8: AUTOMATION + REACTION 50X + CRM + DRIVE -->
+      <!-- TILE 11: AUTOMATION + REACTION 50X + CRM + DRIVE -->
       <article class="tile">
         <div class="tile-hdr">
           <div class="tile-title">
             <div class="tile-ico" style="background:rgba(203,48,224,.14);color:#CB30E0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-            <h3>Tự động hoá · CRM · Drive nặng</h3>
+            <h3>Tự động hoá · Reaction 50x · CRM · Drive</h3>
           </div>
         </div>
 
@@ -1005,6 +1293,54 @@
 
     </section>
 
+    <!-- REAL USAGE DEMO SCREENSHOTS GALLERY (macOS + iPhone + iPad) -->
+    <section class="gallery-card" id="demo-thuc-te">
+      <div class="sec-title" style="margin-bottom:0;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="demos/zola_icon_red.png" alt="Zola Icon Đỏ" width="38" height="38" style="border-radius:10px;display:block;flex-shrink:0;" />
+          <div>
+            <h2 style="margin:0;">Ảnh chụp sử dụng thực tế</h2>
+            <div style="font-size:12px;color:var(--label2);font-weight:600;">Bấm vào bất kỳ hình nào để phóng to toàn màn hình (ESC để đóng)</div>
+          </div>
+        </div>
+        <div class="g-tabs" id="galleryTabs">
+          <button class="gtab active" data-dev="all">Tất cả (6)</button>
+          <button class="gtab" data-dev="mac">macOS Native</button>
+          <button class="gtab" data-dev="ios">iPhone &amp; iPad</button>
+        </div>
+      </div>
+
+      <div class="demo-grid-mac" data-group="mac">
+        <div class="shot-card" onclick="openLb(0)">
+          <div class="shot-frame"><img src="demos/demo_mac_chat.jpg" alt="Zola macOS Chat — Ảnh dọc không crop, thoại, ẩn danh" loading="lazy" /></div>
+          <div class="shot-cap"><b>Chat macOS · Ảnh đúng tỷ lệ</b><span class="shot-tag">macOS</span></div>
+        </div>
+        <div class="shot-card" onclick="openLb(1)">
+          <div class="shot-frame"><img src="demos/demo_mac_settings.jpg" alt="Zola macOS Cài đặt 4 hãng AI trực tiếp" loading="lazy" /></div>
+          <div class="shot-cap"><b>Cài đặt 4 hãng AI &amp; Mod</b><span class="shot-tag green">Gemini 4</span></div>
+        </div>
+        <div class="shot-card" onclick="openLb(2)">
+          <div class="shot-frame"><img src="demos/demo_mac_tools.jpg" alt="Zola macOS Công cụ &amp; Radar chờ trả lời" loading="lazy" /></div>
+          <div class="shot-cap"><b>Công cụ Zola &amp; Radar rep</b><span class="shot-tag">macOS</span></div>
+        </div>
+      </div>
+
+      <div class="demo-grid-ios" data-group="ios">
+        <div class="shot-card" onclick="openLb(3)">
+          <div class="shot-frame phone-frame"><img src="demos/demo_iphone_chat.jpg" alt="Zola iPhone — Chép thoại 1 chạm &amp; Chống thu hồi" loading="lazy" /></div>
+          <div class="shot-cap"><b>iPhone · Chép thoại &amp; Thu hồi</b><span class="shot-tag red">iOS</span></div>
+        </div>
+        <div class="shot-card" onclick="openLb(4)">
+          <div class="shot-frame phone-frame"><img src="demos/demo_iphone_dark.jpg" alt="Zola iPhone Chế độ Tối — 4 AI &amp; Zola Mod" loading="lazy" /></div>
+          <div class="shot-cap"><b>iPhone Dark · 4 AI &amp; Mod</b><span class="shot-tag green">Dark</span></div>
+        </div>
+        <div class="shot-card" onclick="openLb(5)">
+          <div class="shot-frame" style="margin:auto 0;"><img src="demos/demo_ipad_split.jpg" alt="Zola iPad Split-View 2 cột kéo giãn" loading="lazy" /></div>
+          <div class="shot-cap"><b>iPad · Chia 2 cột kéo giãn</b><span class="shot-tag red">iPadOS</span></div>
+        </div>
+      </div>
+    </section>
+
     <!-- COMPACT FOOTER -->
     <footer class="foot">
       <div style="display:flex;align-items:center;gap:10px;">
@@ -1015,11 +1351,14 @@
           <path d="M23.5 23.5 H40.5 L23.5 36.5 H40.5" fill="none" stroke="#E4022D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div>
-          <b style="font-size:15px;">Zola 7.5</b>
-          <div style="font-size:12px;color:var(--label2);">macOS Native ARM64 · iOS/iPadOS Web App</div>
+          <b style="font-size:15px;">Zola 8.0</b>
+          <div style="font-size:12px;color:var(--label2);">macOS Native ARM64 120Hz · iOS/iPadOS Web App</div>
         </div>
       </div>
-      <a href="#top" style="text-decoration:none;height:36px;padding:0 15px;border-radius:999px;background:var(--brand);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;">Lên đầu trang ↑</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="web-demo.html" style="text-decoration:none;height:36px;padding:0 15px;border-radius:999px;background:var(--card2);border:1px solid var(--sep);color:var(--label);font-size:13px;font-weight:700;display:inline-flex;align-items:center;">Mở Demo Web ↗</a>
+        <a href="#top" style="text-decoration:none;height:36px;padding:0 15px;border-radius:999px;background:var(--brand);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;">Lên đầu trang ↑</a>
+      </div>
     </footer>
 
   </main>
@@ -1037,11 +1376,11 @@
 
   <script>
     const SHOTS = [
-      { src: 'demos/demo_mac_chat.jpg', cap: 'macOS Native 120fps · Ảnh dọc giữ nguyên tỷ lệ gốc, thoại & chế độ Ẩn danh' },
-      { src: 'demos/demo_mac_settings.jpg', cap: 'macOS Cài đặt · 4 hãng AI trực tiếp (Gemini · Claude · ChatGPT · Local Ollama)' },
+      { src: 'demos/demo_mac_chat.jpg', cap: 'macOS Native 120Hz · Ảnh dọc giữ nguyên tỷ lệ gốc, thoại & chế độ Ẩn danh' },
+      { src: 'demos/demo_mac_settings.jpg', cap: 'macOS Cài đặt · 4 hãng AI trực tiếp (Gemini 4 Hydrogen · Claude · ChatGPT · Local Ollama)' },
       { src: 'demos/demo_mac_tools.jpg', cap: 'macOS Công cụ Zola · Radar Chờ trả lời, Kho Tài liệu & Tự động hoá' },
-      { src: 'demos/demo_iphone_chat.jpg', cap: 'iPhone Web App · Chép tin nhắn thoại 53s thành chữ, Chống thu hồi & React 10x' },
-      { src: 'demos/demo_iphone_dark.jpg', cap: 'iPhone Dark Navy · Icon đỏ Zola, 4 hãng AI & công tắc Zola Mod xanh' },
+      { src: 'demos/demo_iphone_chat.jpg', cap: 'iPhone Web App · Chép tin nhắn thoại 53s thành chữ, Chống thu hồi & React 50x' },
+      { src: 'demos/demo_iphone_dark.jpg', cap: 'iPhone Dark Mode · Icon đỏ Zola, 4 hãng AI & công tắc Zola Mod' },
       { src: 'demos/demo_ipad_split.jpg', cap: 'iPad Split-View · 2 cột kéo giãn tự do, đồng bộ trực tiếp không mất phiên Zalo' }
     ];
     let lbIdx = 0;
@@ -1094,7 +1433,59 @@
       document.getElementById('blurBox').classList.toggle('on', on);
     }
 
-    // Real interactive draggable split handle inside Tile 5!
+    function pickAiTile(btn) {
+      document.querySelectorAll('.ai-tile').forEach(b => b.classList.toggle('active', b === btn));
+    }
+
+    function switchAiMode(mode, btn) {
+      document.querySelectorAll('.ai-tab').forEach(b => b.classList.toggle('active', b === btn));
+      const t = document.getElementById('aiModeTitle');
+      const d = document.getElementById('aiModeDesc');
+      if (mode === 'agent') {
+        t.textContent = 'Trợ lý AI · Đang đọc nhóm: Team Campaign (7 TV)';
+        d.textContent = 'Tự kéo tới 2.000 tin từ máy chủ Zalo (không bị cắt đầu tháng) · Nhớ riêng theo từng cuộc thoại · Nút Đẩy vào ô chat.';
+      } else if (mode === 'gemini') {
+        t.textContent = 'Gemini Web nhúng · Nút “Đẩy chat ▾” theo mốc ngày';
+        d.textContent = 'Chọn Hôm nay / 7 ngày / 30 ngày / Tháng trước → tự dán toàn bộ lịch sử nhóm Team Campaign thẳng vào ô chat Gemini Web.';
+      } else {
+        t.textContent = 'Claude Web nhúng · Đồng bộ 1 chạm với cuộc thoại bên trái';
+        d.textContent = 'Chạy phiên Claude.ai trực tiếp cạnh khung chat Zalo, đẩy ngữ cảnh theo ngày và chèn câu trả lời về ô nhập tin Zalo.';
+      }
+    }
+
+    const WP_STYLES = {
+      default: '',
+      aurora: 'linear-gradient(135deg, rgba(210,238,255,0.85), rgba(215,250,238,0.85), rgba(235,222,255,0.85))',
+      ocean: 'linear-gradient(180deg, rgba(196,228,255,0.88), rgba(224,242,254,0.88))',
+      sunset: 'linear-gradient(135deg, rgba(255,226,210,0.88), rgba(255,214,234,0.88))',
+      sage: 'linear-gradient(180deg, rgba(214,245,226,0.88), rgba(236,248,240,0.88))',
+      rose: 'linear-gradient(135deg, rgba(255,224,236,0.88), rgba(248,236,246,0.88))'
+    };
+    function setWp(key, btn) {
+      document.querySelectorAll('.wp-chip').forEach(b => b.classList.toggle('active', b === btn));
+      const stage = document.getElementById('wpStage');
+      stage.style.background = WP_STYLES[key] || '';
+    }
+
+    const pollCounts = [6, 3];
+    const pollVoted = [true, false];
+    function votePollDemo(idx) {
+      pollVoted[idx] = !pollVoted[idx];
+      pollCounts[idx] += pollVoted[idx] ? 1 : -1;
+      const tot = Math.max(1, pollCounts[0] + pollCounts[1]);
+      document.getElementById('pollTotal').textContent = (pollCounts[0] + pollCounts[1]) + ' phiếu';
+      [0, 1].forEach(i => {
+        const el = document.getElementById('po' + i);
+        el.classList.toggle('voted', pollVoted[i]);
+        document.getElementById('pb' + i).style.width = Math.round((pollCounts[i] / tot) * 100) + '%';
+        document.getElementById('pc' + i).textContent = pollCounts[i];
+        document.getElementById('pc' + i).style.color = pollVoted[i] ? 'var(--blue)' : 'var(--label2)';
+        const lbl = i === 0 ? 'Thứ Tư · 14:30' : 'Thứ Năm · 10:00';
+        el.querySelector('span').textContent = (pollVoted[i] ? '✓ ' : '') + lbl;
+      });
+    }
+
+    // Real interactive draggable split handle inside Tile 8
     (function initDrag() {
       const box = document.getElementById('dragDemo');
       const left = document.getElementById('dragLeft');
